@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brykonchem India — Industrial Process Chemistry & Water Treatment Solutions</title>
+  <meta name="description" content="Brykonchem India Pvt. Ltd. is an application-focused technical partner for cleaning, hygiene, membrane and water-treatment chemistry — helping food, dairy, beverage and industrial manufacturers solve process challenges and achieve reliable production.">
+  <meta name="theme-color" content="#011f55">
+  <meta property="og:title" content="Brykonchem India — Industrial Process Chemistry & Water Treatment Solutions">
+  <meta property="og:description" content="Application-focused technical partner for cleaning, hygiene, membrane and water-treatment chemistry for food, dairy, beverage and industrial manufacturers.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: replace the two placeholder values below with the live absolute URL -->
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/assets/hero-process-chemistry.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── BRAND TOKENS ───────────────────────────────────────── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #011f55;
+      --brand-accent-2: #027cfc;
+      --brand-accent-muted: rgba(1,31,85,0.08);
+      --brand-accent-border: rgba(1,31,85,0.18);
+      --font-display: 'Manrope', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --canvas: #f7f8fa;
+      --panel: #ffffff;
+      --panel-alt: #f0f3f8;
+      --text-primary: #111111;
+      --text-secondary: #4a5568;
+      --text-tertiary: #718096;
+      --radius: 10px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 4px rgba(1,31,85,0.07), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 20px rgba(1,31,85,0.10), 0 1px 4px rgba(0,0,0,0.05);
+      --shadow-lg: 0 12px 48px rgba(1,31,85,0.13), 0 2px 8px rgba(0,0,0,0.06);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --transition: 0.28s var(--ease-out);
+    }
+
+    /* ── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* ── TYPOGRAPHY ─────────────────────────────────────────── */
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.2; font-weight: 700; color: var(--text-primary); }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; }
+    h4 { font-size: 1.05rem; font-weight: 600; }
+    p { color: var(--text-secondary); line-height: 1.75; max-width: 68ch; }
+
+    /* ── LAYOUT UTILITIES ───────────────────────────────────── */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .container--wide { max-width: 1360px; }
+    .section { padding: 96px 0; }
+    .section--alt { background: var(--canvas); }
+    .section--dark { background: var(--brand-accent); color: #fff; }
+    .section--dark h2, .section--dark h3, .section--dark h4 { color: #fff; }
+    .section--dark p { color: rgba(255,255,255,0.78); }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2);
+      margin-bottom: 14px;
+    }
+    .kicker--light { color: rgba(255,255,255,0.7); }
+
+    /* ── BUTTONS ────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      transition: background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .btn--primary {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(1,31,85,0.22);
+    }
+    .btn--primary:hover { background: var(--brand-accent-2); box-shadow: 0 4px 20px rgba(2,124,252,0.28); transform: translateY(-1px); }
+    .btn--outline {
+      background: transparent;
+      color: var(--brand-accent);
+      border: 1.5px solid var(--brand-accent-border);
+    }
+    .btn--outline:hover { background: var(--brand-accent-muted); border-color: var(--brand-accent); }
+    .btn--ghost-light {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.28);
+    }
+    .btn--ghost-light:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── SKIP LINK ──────────────────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 24px;
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 0 0 var(--radius) var(--radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── PAGE HERO ──────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(105deg, rgba(1,12,38,0.88) 0%, rgba(1,31,85,0.72) 45%, rgba(1,31,85,0.38) 100%);
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 80px 24px;
+      display: flex;
+      align-items: center;
+    }
+    .page-hero-inner {
+      max-width: 760px;
+    }
+    .page-hero-inner .page-hero-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 18px;
+      font-family: var(--font-body);
+    }
+    .page-hero-inner h1 {
+      color: #fff;
+      margin-bottom: 22px;
+      font-size: clamp(2rem, 4.2vw, 3.4rem);
+    }
+    .page-hero-inner h1 .accent-phrase {
+      color: var(--brand-accent-2);
+    }
+    .page-hero-inner p {
+      color: rgba(255,255,255,0.82);
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      max-width: 62ch;
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+    .page-hero-actions {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* ── MARQUEE ────────────────────────────────────────────── */
+    .marquee-band {
+      background: var(--brand-accent);
+      padding: 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-items {
+      display: flex;
+      align-items: center;
+      padding: 14px 0;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 32px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.72);
+      white-space: nowrap;
+      font-family: var(--font-body);
+    }
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--brand-accent-2);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── PROBLEM LANDSCAPE ──────────────────────────────────── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .problem-card {
+      background: var(--panel);
+      border: 1px solid var(--brand-accent-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent), var(--brand-accent-2));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .problem-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .problem-card__icon {
+      width: 44px;
+      height: 44px;
+      background: var(--brand-accent-muted);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--brand-accent);
+    }
+    .problem-card h4 {
+      margin-bottom: 10px;
+      color: var(--brand-accent);
+    }
+    .problem-card p { max-width: none; font-size: 0.92rem; }
+
+    /* ── SPLIT BAND ─────────────────────────────────────────── */
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: stretch;
+    }
+    .split-image-col {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 400px;
+    }
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .split-band { grid-template-columns: 1fr; gap: 36px; }
+      .split-image-col { min-height: 260px; }
+    }
+
+    /* ── PROCESS STEPS ──────────────────────────────────────── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 52px;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      transition: background var(--transition);
+    }
+    .step-card:hover { background: rgba(255,255,255,0.1); }
+    .step-number {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: rgba(2,124,252,0.35);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .step-card h4 { color: #fff; margin-bottom: 10px; font-size: 1.08rem; }
+    .step-card p { max-width: none; font-size: 0.91rem; color: rgba(255,255,255,0.72); }
+
+    /* ── SERVICES GRID ──────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .service-card {
+      background: var(--panel);
+      border: 1px solid var(--brand-accent-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .service-card__icon-wrap {
+      width: 48px;
+      height: 48px;
+      background: var(--brand-accent-muted);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-accent);
+      flex-shrink: 0;
+    }
+    .service-card h4 { color: var(--brand-accent); }
+    .service-card p { font-size: 0.9rem; max-width: none; flex: 1; }
+    .service-card a.card-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand-accent-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      transition: gap var(--transition);
+    }
+    .service-card a.card-link:hover { gap: 8px; }
+
+    /* ── SOLUTION DETAIL ────────────────────────────────────── */
+    .solution-detail {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--brand-accent-border);
+    }
+    .solution-detail:last-of-type { border-bottom: none; }
+    .solution-detail--alt { background: var(--canvas); }
+    .solution-detail__body p + p { margin-top: 16px; }
+    .solution-detail__actions { margin-top: 32px; }
+
+    /* ── INDUSTRIES GRID ────────────────────────────────────── */
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .industry-card {
+      background: var(--panel);
+      border: 1px solid var(--brand-accent-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .industry-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .industry-card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--brand-accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .industry-card h4 { color: var(--brand-accent); margin-bottom: 10px; }
+    .industry-card p { font-size: 0.9rem; max-width: none; }
+
+    /* ── DIFFERENTIATORS ────────────────────────────────────── */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 52px;
+    }
+    .diff-card {
+      background: var(--panel);
+      border: 1px solid var(--brand-accent-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .diff-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .diff-card__num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--brand-accent-2);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .diff-card h4 { margin-bottom: 10px; color: var(--brand-accent); }
+    .diff-card p { font-size: 0.91rem; max-width: none; }
+
+    /* ── TRUST / SOCIAL PROOF ───────────────────────────────── */
+    .trust-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-top: 52px;
+    }
+    @media (max-width: 900px) {
+      .trust-wrap { grid-template-columns: 1fr; gap: 36px; }
+    }
+    .trust-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .trust-stat {
+      background: var(--brand-accent-muted);
+      border: 1px solid var(--brand-accent-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .trust-stat__value {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .trust-stat__label { font-size: 0.83rem; color: var(--text-secondary); font-weight: 500; }
+
+    /* ── CONTACT ────────────────────────────────────────────── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 52px;
+    }
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+    }
+    .contact-form-wrap { background: var(--panel); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-md); border: 1px solid var(--brand-accent-border); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--brand-accent); margin-bottom: 7px; letter-spacing: 0.02em; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--brand-accent-border);
+      border-radius: var(--radius);
+      background: var(--canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(1,31,85,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .form-success {
+      display: none;
+      background: #f0faf4;
+      border: 1.5px solid #34c76a;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      color: #1a7a42;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+    .form-error {
+      display: none;
+      background: #fff5f5;
+      border: 1.5px solid #fc4a4a;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      color: #c0392b;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    .contact-info-wrap { display: flex; flex-direction: column; gap: 28px; }
+    .contact-info-block h4 { color: var(--brand-accent); margin-bottom: 8px; }
+    .contact-info-block p { font-size: 0.92rem; max-width: none; }
+    .contact-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--brand-accent-border);
+      border-radius: var(--radius-lg);
+    }
+    .contact-detail-item__icon {
+      width: 40px;
+      height: 40px;
+      background: var(--brand-accent-muted);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-accent);
+      flex-shrink: 0;
+    }
+    .contact-detail-item__text { display: flex; flex-direction: column; gap: 2px; }
+    .contact-detail-item__label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); }
+    .contact-detail-item__value { font-size: 0.93rem; color: var(--text-primary); font-weight: 500; }
+    .contact-detail-item__value a { color: var(--brand-accent); }
+    .contact-detail-item__value a:hover { color: var(--brand-accent-2); }
+
+    /* ── SECTION HEADING BLOCK ──────────────────────────────── */
+    .section-heading { margin-bottom: 48px; }
+    .section-heading--centered { text-align: center; }
+    .section-heading--centered p { margin: 0 auto; }
+    .section-heading h2 { margin-bottom: 14px; }
+    .section-heading p { font-size: 1.05rem; max-width: 64ch; }
+
+    /* ── METHODOLOGY IMAGE HEADER ───────────────────────────── */
+    .methodology-image {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      margin-bottom: 56px;
+    }
+
+    /* ── ANIMATED ENTRANCE ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.62s var(--ease-out), transform 0.62s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── SECTION DIVIDERS ───────────────────────────────────── */
+    .divider-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brand-accent-border) 30%, var(--brand-accent-border) 70%, transparent);
+      margin: 0;
+    }
+
+    /* ── INLINE ACCENT BAR ──────────────────────────────────── */
+    .accent-bar {
+      display: inline-block;
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent), var(--brand-accent-2));
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+
+    /* ── HOVER ARROW SVG ────────────────────────────────────── */
+    .arrow-icon {
+      display: inline-block;
+      transition: transform var(--transition);
+    }
+    a:hover .arrow-icon { transform: translateX(4px); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .section { padding: 64px 0; }
+      .page-hero { min-height: 70vh; padding-top: 70px; }
+      .page-hero-content { padding: 60px 20px; }
+      .solution-detail { padding: 56px 0; }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.9rem; }
+      h2 { font-size: 1.5rem; }
+      .section { padding: 52px 0; }
+    }
+
+    /* ── BACKGROUND ENVIRONMENT LAYER ───────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 0%, rgba(1,31,85,0.03) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 88% 100%, rgba(2,124,252,0.03) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── SECTION ANCHOR OFFSETS (for sticky nav) ─────────────── */
+    .section-anchor {
+      scroll-margin-top: 80px;
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      border-color: rgba(1, 31, 85, 0.1);
+      box-shadow: 0 2px 24px rgba(1, 31, 85, 0.08);
+      background: var(--brand-bg, #ffffff);
+    }
+
+    #nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    #nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      height: 44px;
+    }
+
+    #nav-logo img {
+      height: 44px;
+      width: auto;
+      max-width: 200px;
+      object-fit: contain;
+      display: block;
+    }
+
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-links li {
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-links a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    #nav-links a:hover {
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    #nav-links a.nav-active {
+      color: var(--brand-accent, #011f55);
+      font-weight: 600;
+    }
+
+    #nav-cta {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.25rem;
+      background: var(--brand-accent, #011f55);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    #nav-cta a:hover {
+      background: var(--brand-accent-2, #027cfc);
+      transform: translateY(-1px);
+    }
+
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid rgba(1, 31, 85, 0.08);
+      box-shadow: 0 12px 32px rgba(1, 31, 85, 0.1);
+      padding: 1rem 2rem 1.5rem;
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
+      z-index: 999;
+    }
+
+    #nav-mobile-panel.open {
+      display: block;
+    }
+
+    #nav-mobile-panel ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-mobile-panel ul li {
+      border-bottom: 1px solid rgba(1, 31, 85, 0.06);
+    }
+
+    #nav-mobile-panel ul li:last-child {
+      border-bottom: none;
+    }
+
+    #nav-mobile-panel ul a {
+      display: block;
+      padding: 0.875rem 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    #nav-mobile-panel ul a:hover {
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    #nav-mobile-cta {
+      margin-top: 1.25rem;
+    }
+
+    #nav-mobile-cta a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      background: var(--brand-accent, #011f55);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.2s ease;
+    }
+
+    #nav-mobile-cta a:hover {
+      background: var(--brand-accent-2, #027cfc);
+    }
+
+    @media (max-width: 1100px) {
+      #nav-links {
+        display: none;
+      }
+
+      #nav-cta {
+        display: none;
+      }
+
+      #nav-hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav-inner {
+        padding: 0 1.25rem;
+      }
+
+      #nav-mobile-panel {
+        padding: 1rem 1.25rem 1.5rem;
+      }
+    }
+
+    #nav a:focus-visible,
+    #nav button:focus-visible {
+      outline: 2px solid var(--brand-accent-2, #027cfc);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a id="nav-logo" href="/" aria-label="Brykonchem India Pvt Ltd — Home">
+      <img
+        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/brykonchem-india-pvt-ltd.png"
+        alt="Brykonchem India Pvt Ltd"
+      >
+    </a>
+
+    <ul id="nav-links" role="list">
+      <li><a href="#problem-landscape">The Challenge</a></li>
+      <li><a href="#positioning-statement">Our Approach</a></li>
+      <li><a href="#methodology">How We Work</a></li>
+      <li><a href="#solutions-overview">Solutions</a></li>
+      <li><a href="#industries-served">Industries</a></li>
+      <li><a href="#why-brykonchem">Why Brykonchem</a></li>
+      <li><a href="#trust-proof">Trusted By</a></li>
+    </ul>
+
+    <div id="nav-cta">
+      <a href="#contact-cta">Contact Us</a>
+    </div>
+
+    <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile-panel" role="dialog" aria-label="Navigation menu">
+    <ul role="list">
+      <li><a href="#problem-landscape">The Challenge</a></li>
+      <li><a href="#positioning-statement">Our Approach</a></li>
+      <li><a href="#methodology">How We Work</a></li>
+      <li><a href="#solutions-overview">Solutions</a></li>
+      <li><a href="#industries-served">Industries</a></li>
+      <li><a href="#why-brykonchem">Why Brykonchem</a></li>
+      <li><a href="#trust-proof">Trusted By</a></li>
+      <li><a href="#contact-cta">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        var hamburger = document.getElementById('nav-hamburger');
+        var mobilePanel = document.getElementById('nav-mobile-panel');
+
+        // Scroll state
+        function onScroll() {
+          if (window.scrollY > 20) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Hamburger toggle
+        if (hamburger && mobilePanel) {
+          hamburger.addEventListener('click', function () {
+            var isOpen = mobilePanel.classList.toggle('open');
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+
+          // Close on link click inside mobile panel
+          mobilePanel.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobilePanel.classList.remove('open');
+              hamburger.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            });
+          });
+
+          // Close on outside click
+          document.addEventListener('click', function (e) {
+            if (!nav.contains(e.target)) {
+              mobilePanel.classList.remove('open');
+              hamburger.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        // Smooth scroll for anchor links
+        nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              var offset = 80;
+              var top = target.getBoundingClientRect().top + window.scrollY - offset;
+              window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+          });
+        });
+
+        // Active link tracking
+        var allLinks = nav.querySelectorAll('a[href^="#"]');
+        var sections = [];
+        allLinks.forEach(function (link) {
+          var id = link.getAttribute('href').slice(1);
+          var el = document.getElementById(id);
+          if (el) sections.push({ el: el, link: link });
+        });
+
+        function updateActive() {
+          var scrollY = window.scrollY + 100;
+          var current = null;
+          sections.forEach(function (s) {
+            if (s.el.offsetTop <= scrollY) {
+              current = s;
+            }
+          });
+          allLinks.forEach(function (l) { l.classList.remove('nav-active'); });
+          if (current) current.link.classList.add('nav-active');
+        }
+
+        window.addEventListener('scroll', updateActive, { passive: true });
+        updateActive();
+
+      } catch (e) {}
+    })();
+  </script>
+</nav>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ── HERO ──────────────────────────────────────────────── -->
+  <section class="page-hero" id="hero" aria-label="Hero">
+    <div class="page-hero-bg" aria-hidden="true">
+      <img src="assets/hero-process-chemistry.jpg" alt="" loading="eager">
+    </div>
+    <div class="page-hero-scrim" aria-hidden="true"></div>
+    <div class="page-hero-content">
+      <div class="page-hero-inner">
+        <p class="page-hero-kicker">Application-Focused Process Chemistry</p>
+        <h1>Your Process Challenge Deserves More Than <span class="accent-phrase">a Chemical Catalogue</span></h1>
+        <p>Industrial processes fail at the chemistry level when chemicals are selected without understanding the process. Brykonchem India works differently. We begin with your process challenge — the fouled membrane, the stubborn residue, the corroding system, the failing boiler — and engineer a chemistry-and-application response around it.</p>
+        <p style="margin-top:14px;">We are an application-focused technical partner for food, dairy, beverage and industrial manufacturers who need cleaning, hygiene, membrane and water-treatment performance they can depend on.</p>
+        <div class="page-hero-actions">
+          <a href="#contact-cta" class="btn btn--primary">Discuss Your Process Challenge</a>
+          <a href="#solutions-overview" class="btn btn--ghost-light">Explore Solutions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE BAND ───────────────────────────────────────── -->
+  <div class="marquee-band" aria-label="Solution areas">
+    <div class="marquee-track" aria-hidden="true">
+      <div class="marquee-items">
+        <span class="marquee-item">CIP Chemistry <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Membrane Performance <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Cooling Water Treatment <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Boiler Reliability <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Effluent Treatment <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Hygiene &amp; Sanitation <span class="marquee-dot"></span></span>
+        <span class="marquee-item">RO Membrane Solutions <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Custom Formulations <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Food Processing <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Dairy Industry <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Beverage Manufacturers <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Process Industries <span class="marquee-dot"></span></span>
+      </div>
+      <div class="marquee-items" aria-hidden="true">
+        <span class="marquee-item">CIP Chemistry <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Membrane Performance <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Cooling Water Treatment <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Boiler Reliability <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Effluent Treatment <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Hygiene &amp; Sanitation <span class="marquee-dot"></span></span>
+        <span class="marquee-item">RO Membrane Solutions <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Custom Formulations <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Food Processing <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Dairy Industry <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Beverage Manufacturers <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Process Industries <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ── PROBLEM LANDSCAPE ─────────────────────────────────── -->
+    <section class="section section-anchor" id="problem-landscape" aria-labelledby="problem-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="kicker">The Challenge</span>
+          <div class="accent-bar"></div>
+          <h2 id="problem-heading">The Operational Challenges Manufacturers Face Every Day</h2>
+          <p>If you manage a processing plant, a water-treatment system or an industrial facility, the problems below are not theoretical. They are daily realities that affect output quality, equipment life, regulatory standing and the cost of keeping operations running.</p>
+          <p style="margin-top:12px;">The question is not whether these challenges exist in your facility. The question is whether you have chemistry and application expertise working together to address them effectively.</p>
+        </div>
+
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/problem-industrial-fouling.jpg" alt="Industrial pipe cross-section showing scale and fouling deposits on metal surfaces" loading="lazy">
+          </div>
+          <div class="split-content-col">
+            <div class="problem-grid" style="grid-template-columns:1fr; gap:16px; margin-top:0;">
+              <div class="problem-card reveal">
+                <div class="problem-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                </div>
+                <h4>Residue Buildup and Inefficient Cleaning</h4>
+                <p>Product residue accumulates on plant surfaces and equipment internals. When chemistry is not matched to soil type, contact time and mechanical conditions, cleaning cycles grow longer, chemical consumption rises and hygiene risks increase.</p>
+              </div>
+              <div class="problem-card reveal">
+                <div class="problem-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h4>Membrane Fouling and Performance Loss</h4>
+                <p>Fouled membranes restrict permeate flow, force operating pressures higher and shorten membrane life. Without the right cleaning and conditioning chemistry, membrane replacement becomes a recurring cost rather than a preventable one.</p>
+              </div>
+              <div class="problem-card reveal">
+                <div class="problem-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <h4>Scale Formation and Corrosion</h4>
+                <p>Hard-water scale and corrosion attack cooling systems, boilers and process equipment. Scale reduces heat-transfer efficiency and drives energy consumption upward. Corrosion accelerates equipment deterioration and raises maintenance costs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="problem-grid" style="margin-top:24px;">
+          <div class="problem-card reveal">
+            <div class="problem-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Microbial Growth and Food-Safety Risk</h4>
+            <p>Inadequate sanitation creates conditions for microbial proliferation on surfaces, in pipework and across process environments. In food, dairy and beverage settings, this translates directly into food-safety risk and potential regulatory non-compliance.</p>
+          </div>
+          <div class="problem-card reveal">
+            <div class="problem-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h4>Production Downtime and Yield Losses</h4>
+            <p>Every cleaning failure, fouled system or equipment breakdown converts directly into lost production time and reduced yield. Cumulative downtime compounds into significant operational cost.</p>
+          </div>
+          <div class="problem-card reveal">
+            <div class="problem-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V10l8-8 8 8v10"/></svg>
+            </div>
+            <h4>Wastewater Treatment and Regulatory Compliance</h4>
+            <p>Industrial effluent must meet regulatory discharge standards. Undertreated wastewater creates compliance exposure and the associated financial and operational consequences of non-conformance.</p>
+          </div>
+          <div class="problem-card reveal">
+            <div class="problem-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h4>Boiler Sludge and Energy Inefficiency</h4>
+            <p>Sludge accumulation and scale inside boiler systems reduce thermal efficiency, increase fuel consumption and create conditions for accelerated corrosion — all of which raise operating costs and shorten equipment service life.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line"></div>
+
+    <!-- ── POSITIONING STATEMENT ─────────────────────────────── -->
+    <section class="section section--alt section-anchor" id="positioning-statement" aria-labelledby="positioning-heading">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-content-col reveal">
+            <span class="kicker">Our Approach</span>
+            <div class="accent-bar"></div>
+            <h2 id="positioning-heading">Application-Focused Chemistry. Not a Catalogue. A Partnership.</h2>
+            <p>Most chemical suppliers approach industrial buyers with a product list. Brykonchem India approaches every engagement with a question: what is actually happening in your process, and what combination of factors is preventing reliable performance?</p>
+            <p style="margin-top:14px;">That distinction shapes everything we do. Before recommending any chemistry, we examine the full system — the nature of the soil or foulant, the quality of the water, the equipment design, the temperature and contact-time constraints, the concentration tolerance and the mechanical conditions of the application. These variables interact. Selecting chemistry without accounting for all of them produces inconsistent results, higher consumption and ongoing operational frustration.</p>
+            <p style="margin-top:14px;">Our methodology treats cleaning, hygiene, membrane performance and water treatment as integrated systems, not isolated chemical purchases. This approach supports more efficient cleaning, more reliable process performance and better-controlled operational costs — without the guesswork that comes with catalogue-driven procurement.</p>
+            <div style="margin-top:28px;">
+              <a href="#contact-cta" class="btn btn--primary">Talk to Our Technical Team</a>
+            </div>
+          </div>
+          <div class="split-image-col reveal">
+            <img src="assets/positioning-technical-analysis.jpg" alt="Technical expert analysing water chemistry samples in a professional laboratory environment" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line"></div>
+
+    <!-- ── METHODOLOGY ───────────────────────────────────────── -->
+    <section class="section section--dark section-anchor" id="methodology" aria-labelledby="methodology-heading">
+      <div class="container">
+        <div class="section-heading section-heading--centered reveal">
+          <span class="kicker kicker--light">How We Work</span>
+          <div class="accent-bar" style="margin:0 auto 18px;"></div>
+          <h2 id="methodology-heading">A Structured Approach to Process Performance</h2>
+          <p style="color:rgba(255,255,255,0.78); margin:0 auto;">Brykonchem India follows a consistent, structured problem-solving process across every engagement. Each step builds the understanding needed to recommend and implement chemistry that actually performs in your specific conditions.</p>
+        </div>
+
+        <img src="assets/methodology-process-steps.jpg" alt="Organised engineering process documentation and water chemistry testing instruments" class="methodology-image reveal" loading="lazy">
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-number">01</div>
+            <h4>Understand</h4>
+            <p>We begin by understanding your process — the equipment, the operating conditions, the nature of the challenge and the performance outcomes you need to achieve.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-number">02</div>
+            <h4>Analyse</h4>
+            <p>We examine the contributing factors: soil or foulant type, water quality, temperature range, contact time, mechanical action and any existing chemistry in use. Nothing is assumed.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-number">03</div>
+            <h4>Recommend</h4>
+            <p>Based on the analysis, we recommend a chemistry-and-application approach matched to your actual process conditions — not a default product from a standard range.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-number">04</div>
+            <h4>Implement</h4>
+            <p>We support correct application, ensuring that concentration, dosing, contact time and process integration are right from the outset — not corrected after performance problems emerge.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-number">05</div>
+            <h4>Optimize</h4>
+            <p>We track performance and refine the approach as needed, identifying opportunities to improve cleaning efficiency, reduce consumption or extend equipment and membrane life.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-number">06</div>
+            <h4>Support</h4>
+            <p>Ongoing technical support continues through the relationship — for troubleshooting, process changes, regulatory developments or new operational challenges as they arise.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SOLUTIONS OVERVIEW ─────────────────────────────────── -->
+    <section class="section section-anchor" id="solutions-overview" aria-labelledby="solutions-heading">
+      <div class="container">
+        <div class="section-heading section-heading--centered reveal">
+          <span class="kicker">Solutions</span>
+          <div class="accent-bar" style="margin:0 auto 18px;"></div>
+          <h2 id="solutions-heading">Solutions Across Every Critical Process Area</h2>
+          <p>Brykonchem India provides application-focused chemistry and technical support across eight solution areas — each designed around the specific process challenges and performance demands of industrial manufacturing environments.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <h4>Clean-in-Place (CIP) Solutions</h4>
+            <p>Residue buildup and inefficient cleaning cycles increase chemical use, water consumption and hygiene risk. Our CIP chemistry is matched to your soil type, equipment and cleaning parameters for consistent, reliable results.</p>
+            <a href="#solution-cip" class="card-link">Learn more <span class="arrow-icon">→</span></a>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h4>Membrane Performance Solutions</h4>
+            <p>Fouling reduces permeate flow and forces operating pressures higher. Our membrane chemistry and application protocols help restore and protect membrane performance to support sustained process efficiency.</p>
+            <a href="#solution-membrane" class="card-link">Learn more <span class="arrow-icon">→</span></a>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <h4>Cooling Water Performance Solutions</h4>
+            <p>Scale, corrosion and microbial growth in cooling systems reduce heat-transfer efficiency and accelerate equipment deterioration. Our approach addresses all three simultaneously.</p>
+            <a href="#solution-cooling-water" class="card-link">Learn more <span class="arrow-icon">→</span></a>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <h4>Boiler Reliability Solutions</h4>
+            <p>Sludge, scale and corrosion inside boiler systems reduce efficiency, raise fuel costs and shorten equipment life. Our formulations support reliable boiler operation and controlled maintenance requirements.</p>
+            <a href="#solution-boiler" class="card-link">Learn more <span class="arrow-icon">→</span></a>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V10l8-8 8 8v10"/></svg>
+            </div>
+            <h4>Effluent Water Treatment Solutions</h4>
+            <p>Industrial wastewater must meet discharge standards. Our application-focused effluent chemistry helps industrial facilities manage treatment effectively and maintain regulatory compliance.</p>
+            <a href="#solution-effluent" class="card-link">Learn more <span class="arrow-icon">→</span></a>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Hygiene &amp; Sanitation Solutions</h4>
+            <p>Microbial growth on surfaces and in process environments creates food-safety risk. Our hygiene chemistry addresses surface disinfection, hand hygiene and sanitation across food, dairy, beverage and facility environments.</p>
+            <a href="#solution-hygiene-sanitation" class="card-link">Learn more <span class="arrow-icon">→</span></a>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h4>RO Membrane Solutions</h4>
+            <p>Declining permeate flow and rising operating pressure signal RO membrane fouling. Our RO-specific chemistry supports cleaning, conditioning and protection of reverse osmosis systems across industrial applications.</p>
+            <a href="#solution-membrane" class="card-link">Learn more <span class="arrow-icon">→</span></a>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-card__icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h4>Custom Formulations</h4>
+            <p>Where standard chemistries do not fit, we evaluate your process conditions, equipment, water characteristics and sustainability objectives to develop or source a formulation tailored to your requirements.</p>
+            <a href="#solution-custom" class="card-link">Learn more <span class="arrow-icon">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-line"></div>
+
+    <!-- ── CIP SOLUTION DETAIL ───────────────────────────────── -->
+    <div class="solution-detail section-anchor" id="solution-cip">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/solution-cip-cleaning.jpg" alt="CIP cleaning system in operation inside a food processing facility with stainless steel tanks" loading="lazy">
+          </div>
+          <div class="split-content-col reveal">
+            <span class="kicker">CIP Solutions</span>
+            <div class="accent-bar"></div>
+            <h2>Clean-in-Place (CIP) Solutions</h2>
+            <div class="solution-detail__body">
+              <p>In food, dairy and beverage manufacturing, cleaning is not a support function. It is a production-critical activity. When CIP chemistry is not correctly matched to the process, the consequences compound quickly: residue builds up on heat-exchanger surfaces, pipework and tank walls; cleaning cycles extend to compensate; chemical and water consumption rises; and hygiene assurance weakens even as the cost of cleaning increases.</p>
+              <p>The root cause in most cases is not insufficient cleaning time or more chemical volume. It is a mismatch between the chemistry and the actual conditions of the application — soil type, process temperature, water hardness, equipment design and mechanical parameters.</p>
+              <p>Brykonchem India's CIP approach starts with identifying exactly what needs to be removed and under what constraints. Proteinaceous soils, fat deposits, mineral scale and combined fouling each respond to different chemical mechanisms, different concentration profiles and different temperature and contact-time requirements. We select and, where necessary, tailor CIP formulations — alkaline cleaners, acid formulations, enzymatic chemistry and combined programmes — to deliver consistent cleaning performance at the lowest practical chemical and water usage.</p>
+            </div>
+            <div class="solution-detail__actions">
+              <a href="#contact-cta" class="btn btn--primary">Discuss Your CIP Challenge</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MEMBRANE SOLUTION DETAIL ──────────────────────────── -->
+    <div class="solution-detail solution-detail--alt section-anchor" id="solution-membrane">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-content-col reveal">
+            <span class="kicker">Membrane Solutions</span>
+            <div class="accent-bar"></div>
+            <h2>Membrane Performance Solutions</h2>
+            <div class="solution-detail__body">
+              <p>Membrane systems — including reverse osmosis, ultrafiltration and nanofiltration installations — are sensitive to the composition of the water and process streams passing through them. Fouling is not a question of whether it will occur, but of how rapidly and what form it takes. Biological fouling, colloidal deposits, mineral scaling and organic fouling all degrade membrane performance through different mechanisms, and each requires a different chemical response.</p>
+              <p>The operational signs are consistent regardless of foulant type: permeate flow declines, differential pressure rises, product quality becomes harder to maintain and energy consumption increases. Left unaddressed, membrane integrity deteriorates and replacement intervals shorten.</p>
+              <p>Brykonchem India applies a diagnostic approach to membrane performance challenges. We examine the feed-water characteristics, the fouling pattern, the operating history and the cleaning protocol in use. From this, we recommend a cleaning and conditioning programme matched to the specific fouling mechanism. We also address pre-treatment chemistry and antiscalant dosing as part of an integrated membrane protection strategy.</p>
+            </div>
+            <div class="solution-detail__actions">
+              <a href="#contact-cta" class="btn btn--primary">Discuss Your Membrane Challenge</a>
+            </div>
+          </div>
+          <div class="split-image-col reveal">
+            <img src="assets/solution-membrane-ro.jpg" alt="Industrial reverse osmosis membrane filtration modules in a water treatment facility" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COOLING WATER SOLUTION DETAIL ────────────────────── -->
+    <div class="solution-detail section-anchor" id="solution-cooling-water">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/solution-cooling-water.jpg" alt="Industrial cooling tower with rising water vapour and connected heat exchanger pipework" loading="lazy">
+          </div>
+          <div class="split-content-col reveal">
+            <span class="kicker">Cooling Water</span>
+            <div class="accent-bar"></div>
+            <h2>Cooling Water Performance Solutions</h2>
+            <div class="solution-detail__body">
+              <p>Cooling systems operate under conditions that encourage three distinct and interconnected problems: scale deposition from dissolved minerals concentrating as water evaporates, corrosion from the electrochemical interaction between water, oxygen and metal surfaces, and microbial growth in the warm, circulating water environment. All three reduce system performance and increase maintenance requirements.</p>
+              <p>Scale on heat-exchanger surfaces acts as an insulating layer, reducing heat-transfer efficiency and forcing systems to work harder to maintain the required temperature differential. Corrosion creates localised metal loss, pitting and ultimately equipment failure. Microbial growth — including biofilm formation — compounds both scaling and corrosion.</p>
+              <p>Brykonchem India's cooling-water programme addresses all three mechanisms through an integrated chemistry and monitoring approach. Scale inhibitors control mineral deposition. Corrosion inhibitors protect metal surfaces across the range of metals typically present in cooling circuits. Biocides and biodispersants control microbial populations and prevent biofilm accumulation. The programme is calibrated to the system's water quality, operating temperature range, cycles of concentration and metallurgy.</p>
+            </div>
+            <div class="solution-detail__actions">
+              <a href="#contact-cta" class="btn btn--primary">Discuss Your Cooling Water Challenge</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BOILER SOLUTION DETAIL ─────────────────────────────── -->
+    <div class="solution-detail solution-detail--alt section-anchor" id="solution-boiler">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-content-col reveal">
+            <span class="kicker">Boiler Solutions</span>
+            <div class="accent-bar"></div>
+            <h2>Boiler Reliability Solutions</h2>
+            <div class="solution-detail__body">
+              <p>A boiler system's performance is directly dependent on the quality of the water inside it and the condition of the internal surfaces it heats. Scale formation on heat-transfer surfaces — even thin deposits — creates a measurable increase in energy consumption, as heat must conduct through an insulating mineral layer before reaching the process steam. Sludge accumulation settles and creates conditions for localised overheating and accelerated corrosion.</p>
+              <p>The result of unmanaged boiler-water chemistry is a system that becomes progressively less efficient, more expensive to operate and more prone to failure — often at the point where operational demand is highest.</p>
+              <p>Brykonchem India's boiler-water treatment approach addresses feed-water conditioning, internal scale and corrosion inhibition, and sludge conditioning for effective blowdown management. Oxygen scavengers, alkalinity control, scale inhibitors and sludge dispersants are selected based on the boiler's operating pressure, feed-water characteristics, steam purity requirements and blowdown regime.</p>
+            </div>
+            <div class="solution-detail__actions">
+              <a href="#contact-cta" class="btn btn--primary">Discuss Your Boiler Challenge</a>
+            </div>
+          </div>
+          <div class="split-image-col reveal">
+            <img src="assets/solution-boiler-system.jpg" alt="Industrial boiler room with pressure vessels, steam pipework and gauges" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EFFLUENT SOLUTION DETAIL ──────────────────────────── -->
+    <div class="solution-detail section-anchor" id="solution-effluent">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/solution-effluent-treatment.jpg" alt="Industrial effluent water treatment plant with settling tanks and clarifiers in sequence" loading="lazy">
+          </div>
+          <div class="split-content-col reveal">
+            <span class="kicker">Effluent Treatment</span>
+            <div class="accent-bar"></div>
+            <h2>Effluent Water Treatment Solutions</h2>
+            <div class="solution-detail__body">
+              <p>Industrial manufacturing generates wastewater streams that must be treated before discharge. The composition of these streams varies considerably by industry and process — from high-organic-load effluent in food and dairy operations to chemically complex streams from process industries — and the treatment approach must be matched to the specific characteristics of each effluent.</p>
+              <p>Regulatory discharge standards define the parameters within which treated effluent must fall. Non-compliance carries operational, financial and reputational consequences. But compliance alone is not the only objective: treatment efficiency, chemical consumption, sludge generation and process reliability all affect the total cost of running an effluent treatment plant.</p>
+              <p>Brykonchem India supports industrial effluent treatment through application-focused chemistry selection. Coagulants and flocculants are matched to the suspended-solid and colloidal content of the stream. pH correction, biological support chemistry and disinfection are considered as part of an integrated treatment sequence.</p>
+            </div>
+            <div class="solution-detail__actions">
+              <a href="#contact-cta" class="btn btn--primary">Discuss Your Effluent Treatment Challenge</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HYGIENE SOLUTION DETAIL ───────────────────────────── -->
+    <div class="solution-detail solution-detail--alt section-anchor" id="solution-hygiene-sanitation">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-content-col reveal">
+            <span class="kicker">Hygiene &amp; Sanitation</span>
+            <div class="accent-bar"></div>
+            <h2>Hygiene &amp; Sanitation Solutions</h2>
+            <div class="solution-detail__body">
+              <p>In food processing, dairy and beverage environments, sanitation is a regulatory requirement and a production-quality control. Microbial contamination on surfaces, equipment and in the wider facility environment is not only a food-safety risk — it is a direct threat to product integrity and brand confidence.</p>
+              <p>Effective sanitation depends on more than applying a disinfectant to a surface. Contact time, concentration, surface condition, soil load, water hardness and the specific microbial populations present all affect whether a sanitiser achieves the required kill.</p>
+              <p>Brykonchem India's hygiene and sanitation chemistry covers surface disinfection for food-contact and non-food-contact surfaces, equipment sanitation within CIP and clean-out-of-place (COP) protocols, and hand hygiene for food-handling environments. Product selection is guided by the surface type, the microbial risk profile, the regulatory requirements of the operating environment and compatibility with the existing cleaning programme.</p>
+            </div>
+            <div class="solution-detail__actions">
+              <a href="#contact-cta" class="btn btn--primary">Discuss Your Hygiene Challenge</a>
+            </div>
+          </div>
+          <div class="split-image-col reveal">
+            <img src="assets/solution-hygiene-sanitation.jpg" alt="Food processing facility worker in protective equipment sanitising stainless steel surfaces" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CUSTOM FORMULATIONS DETAIL ───────────────────────── -->
+    <div class="solution-detail section-anchor" id="solution-custom">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img src="assets/solution-custom-formulations.jpg" alt="Chemistry laboratory with custom formulation development equipment, beakers and analytical instruments" loading="lazy">
+          </div>
+          <div class="split-content-col reveal">
+            <span class="kicker">Custom Formulations</span>
+            <div class="accent-bar"></div>
+            <h2>Custom Formulations and Tailored Process Solutions</h2>
+            <div class="solution-detail__body">
+              <p>Not every process challenge fits a standard chemistry range. Operating conditions vary — feed-water composition differs between sites, equipment design imposes constraints, sustainability objectives shape chemistry selection, and some applications involve combinations of fouling types or process conditions that require a formulation developed specifically for the task.</p>
+              <p>Brykonchem India's custom formulation capability is grounded in the same application-focused methodology that underpins all our work. Before any formulation is evaluated or developed, we examine the process conditions in detail: the nature of the challenge, the equipment involved, the water characteristics, the temperature and contact-time parameters, the compatibility requirements with other chemistry in use, and any sustainability or regulatory constraints that apply.</p>
+              <p>From this analysis, we identify whether an existing formulation can be adapted, whether a new combination of actives and carriers is required, or whether the solution lies in optimising the application protocol. The objective throughout is a solution that performs in your specific conditions — not a compromise between your requirements and what happens to be available in a standard catalogue.</p>
+            </div>
+            <div class="solution-detail__actions">
+              <a href="#contact-cta" class="btn btn--primary">Discuss a Custom Formulation Requirement</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── INDUSTRIES SERVED ──────────────────────────────────── -->
+    <section class="section section--alt section-anchor" id="industries-served" aria-labelledby="industries-heading">
+      <div class="container">
+        <div class="section-heading section-heading--centered reveal">
+          <span class="kicker">Industries</span>
+          <div class="accent-bar" style="margin:0 auto 18px;"></div>
+          <h2 id="industries-heading">Industries We Serve</h2>
+          <p>Brykonchem India works with manufacturers and industrial operators across sectors where cleaning performance, hygiene reliability and water-system efficiency are operationally critical. Each industry presents distinct chemistry and application requirements — and we approach each with the specificity those requirements demand.</p>
+        </div>
+
+        <img src="assets/industries-food-dairy-beverage.jpg" alt="Dairy, beverage and food manufacturing environments showing diverse industrial process settings" style="width:100%;max-height:360px;object-fit:cover;border-radius:18px;margin-bottom:48px;" class="reveal" loading="lazy">
+
+        <div class="industries-grid">
+          <div class="industry-card reveal">
+            <div class="industry-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <h4>Food Processing</h4>
+            <p>Food manufacturing environments require cleaning and sanitation programmes that meet food-safety standards while managing the wide range of soils generated by processing — proteins, fats, starches, sugars and combined residues. Downtime for cleaning must be minimised without compromising hygiene assurance.</p>
+          </div>
+          <div class="industry-card reveal">
+            <div class="industry-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <h4>Dairy Industry</h4>
+            <p>Dairy applications involve some of the most chemically demanding CIP cleaning requirements — heat-denatured proteins, milk stone mineral deposits and fat residues that require carefully sequenced alkali-acid cleaning programmes. Hygiene standards are non-negotiable in environments producing food for direct consumption.</p>
+          </div>
+          <div class="industry-card reveal">
+            <div class="industry-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h4>Beverage Industry</h4>
+            <p>Beverage producers face sanitation and cleaning challenges across a wide range of process environments — from high-sugar liquid-food lines to carbonated beverage filling and packaging. Consistent sanitation and clean-equipment protocols are central to product quality and regulatory compliance.</p>
+          </div>
+          <div class="industry-card reveal">
+            <div class="industry-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h4>Process Industries</h4>
+            <p>Industrial process operators rely on reliable cooling-water treatment, boiler chemistry, membrane performance and effluent management to maintain production continuity. Equipment protection and regulatory compliance are the primary drivers of chemistry selection in these environments.</p>
+          </div>
+          <div class="industry-card reveal">
+            <div class="industry-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h4>Facility Management</h4>
+            <p>Managed-facility operators require professional cleaning and hygiene chemistry for surface sanitation, washroom hygiene and general facility maintenance — with product performance that is reliable and practical across the scale of managed environments.</p>
+          </div>
+          <div class="industry-card reveal">
+            <div class="industry-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            </div>
+            <h4>Hospitality</h4>
+            <p>Hotels and commercial hospitality environments require cleaning and sanitation products that meet hygiene standards across kitchens, guest areas and laundry operations — where reliability, surface compatibility and safety-in-use are all important considerations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY BRYKONCHEM ─────────────────────────────────────── -->
+    <section class="section section--dark section-anchor" id="why-brykonchem" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="split-band" style="gap:56px; align-items:center;">
+          <div class="split-content-col reveal">
+            <span class="kicker kicker--light">Why Brykonchem</span>
+            <div class="accent-bar"></div>
+            <h2 id="why-heading" style="color:#fff;">Why Manufacturers Choose Brykonchem India</h2>
+            <p style="color:rgba(255,255,255,0.78);">The difference between a chemical supplier and a technical process-performance partner is the depth of understanding brought to each engagement. Brykonchem India is built around the latter.</p>
+            <div style="margin-top:28px;">
+              <a href="#contact-cta" class="btn btn--ghost-light">Start the Conversation</a>
+            </div>
+          </div>
+          <div class="split-image-col reveal" style="min-height:320px;">
+            <img src="assets/why-brykonchem-expertise.jpg" alt="Two technical professionals reviewing process data in an industrial facility" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:18px;">
+          </div>
+        </div>
+
+        <div class="diff-grid" style="margin-top:60px;">
+          <div class="diff-card reveal">
+            <div class="diff-card__num">01</div>
+            <h4>Application-Focused Expertise</h4>
+            <p>Our solutions are developed around real-world cleaning, hygiene, membrane and water-treatment challenges — not around a product range that needs selling. The application comes first; the chemistry follows from it.</p>
+          </div>
+          <div class="diff-card reveal">
+            <div class="diff-card__num">02</div>
+            <h4>Performance-Driven Chemistry</h4>
+            <p>Formulations are engineered to support cleaning efficiency, process reliability and consistent operational performance. We measure success by what happens in your process, not by volume supplied.</p>
+          </div>
+          <div class="diff-card reveal">
+            <div class="diff-card__num">03</div>
+            <h4>Industry-Specific Solutions</h4>
+            <p>Food, dairy, beverage and industrial environments each present distinct chemistry and application requirements. Our solutions are aligned to the specific demands of each sector, not adapted from a generic range.</p>
+          </div>
+          <div class="diff-card reveal">
+            <div class="diff-card__num">04</div>
+            <h4>Responsive Technical Support</h4>
+            <p>Technical support extends through the full engagement — from initial solution selection through implementation, optimisation and ongoing performance improvement. When process conditions change, the support continues.</p>
+          </div>
+          <div class="diff-card reveal">
+            <div class="diff-card__num">05</div>
+            <h4>Problem-First Methodology</h4>
+            <p>Every engagement begins with understanding the process challenge. We do not prescribe chemistry before understanding the system it will operate in. This discipline produces recommendations that perform.</p>
+          </div>
+          <div class="diff-card reveal">
+            <div class="diff-card__num">06</div>
+            <h4>Integrated System Thinking</h4>
+            <p>Soil type, water quality, chemical selection, concentration, temperature, contact time and mechanical action are not independent variables. We treat them as an integrated system — because in practice, they are.</p>
+          </div>
+          <div class="diff-card reveal">
+            <div class="diff-card__num">07</div>
+            <h4>Custom Formulation Capability</h4>
+            <p>Where standard chemistries do not match the process conditions, sustainability goals or equipment constraints of your application, we have the capability to evaluate and tailor formulations to your requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TRUST / SOCIAL PROOF ──────────────────────────────── -->
+    <section class="section section-anchor" id="trust-proof" aria-labelledby="trust-heading">
+      <div class="container">
+        <div class="trust-wrap">
+          <div class="reveal">
+            <span class="kicker">Trusted By</span>
+            <div class="accent-bar"></div>
+            <h2 id="trust-heading">A Trusted Technical Partner for Food, Dairy, Beverage and Industrial Sectors</h2>
+            <p>Brykonchem India is positioned as a specialised manufacturer of cleaning, hygiene and water-treatment solutions for food, dairy, beverage and industrial manufacturing environments. Our focus on application-led chemistry — rather than catalogue supply — is what manufacturers in these sectors rely on when they need process performance they can depend on.</p>
+            <p style="margin-top:14px;">We work with plant managers, process engineers, operations teams and facility managers who need a chemistry partner that understands their process, not one that simply fulfils a purchase order.</p>
+          </div>
+          <div class="reveal">
+            <div class="trust-stat-grid">
+              <div class="trust-stat">
+                <div class="trust-stat__value">8+</div>
+                <div class="trust-stat__label">Solution Areas</div>
+              </div>
+              <div class="trust-stat">
+                <div class="trust-stat__value">6</div>
+                <div class="trust-stat__label">Industry Sectors Served</div>
+              </div>
+              <div class="trust-stat">
+                <div class="trust-stat__value">6</div>
+                <div class="trust-stat__label">Step Structured Process</div>
+              </div>
+              <div class="trust-stat">
+                <div class="trust-stat__value">100%</div>
+                <div class="trust-stat__label">Application-Focused Approach</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT / CTA ──────────────────────────────────────── -->
+    <section class="section section--alt section-anchor" id="contact-cta" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="kicker">Contact Us</span>
+          <div class="accent-bar"></div>
+          <h2 id="contact-heading">Start With Your Process Challenge</h2>
+          <p style="max-width:66ch;">Whether you are experiencing membrane fouling, struggling with CIP cycle performance, managing a cooling-water or boiler chemistry problem, dealing with effluent compliance, or looking for hygiene solutions matched to your operating environment — the starting point is a conversation about what is actually happening in your process.</p>
+          <p style="margin-top:12px; max-width:66ch;">Brykonchem India's technical team is available to discuss your challenge, assess what information is needed, and outline an application-focused approach to addressing it. There is no obligation to purchase — the conversation is about understanding your process first.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-form-wrap reveal">
+            <h3 style="margin-bottom:24px; color:var(--brand-accent);">Send Us Your Enquiry</h3>
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Name <span style="color:var(--brand-accent-2);">*</span></label>
+                  <input type="text" id="contact-name" name="name" placeholder="Your full name" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email <span style="color:var(--brand-accent-2);">*</span></label>
+                  <input type="email" id="contact-email" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-phone">Phone</label>
+                  <input type="tel" id="contact-phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="contact-company">Company</label>
+                  <input type="text" id="contact-company" name="company" placeholder="Your company name" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Your Process Challenge <span style="color:var(--brand-accent-2);">*</span></label>
+                <textarea id="contact-message" name="message" placeholder="Describe your process challenge, the chemistry issue you are facing, or the solution area you need support with..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%; font-size:1rem; padding:16px 30px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Discuss Your Process Challenge
+              </button>
+              <div class="form-success" id="form-success" role="alert">
+                <strong>Thank you for your enquiry.</strong> Our technical team will be in touch to discuss your process challenge. You can also reach us directly at <a href="mailto:devbratp@brykonchem.com">devbratp@brykonchem.com</a> or <a href="tel:+918805638991">+91 88056 38991</a>.
+              </div>
+              <div class="form-error" id="form-error" role="alert"></div>
+            </form>
+          </div>
+
+          <div class="contact-info-wrap reveal">
+            <div class="contact-info-block">
+              <h3 style="margin-bottom:18px; color:var(--brand-accent);">Reach Us Directly</h3>
+              <p>You can reach us to discuss your process challenge, request a quote for a specific chemistry requirement, or contact our technical team directly.</p>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-detail-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="contact-detail-item__text">
+                <span class="contact-detail-item__label">Email</span>
+                <span class="contact-detail-item__value"><a href="mailto:devbratp@brykonchem.com">devbratp@brykonchem.com</a></span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-detail-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.27 2 2 0 0 1 3.61 1H6.6a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16l.19.92z"/></svg>
+              </div>
+              <div class="contact-detail-item__text">
+                <span class="contact-detail-item__label">Phone</span>
+                <span class="contact-detail-item__value"><a href="tel:+918805638991">+91 88056 38991</a></span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-detail-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-detail-item__text">
+                <span class="contact-detail-item__label">Registered Office</span>
+                <span class="contact-detail-item__value">A-406, Trademark Life Society, Shindewadi, Mulshi, Pune – 412115</span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-detail-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <div class="contact-detail-item__text">
+                <span class="contact-detail-item__label">Factory</span>
+                <span class="contact-detail-item__value">Gat No. 303, Ghotawade, Taluka – Mulshi, Pune – 412115</span>
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <img src="assets/contact-technical-team.jpg" alt="Technical consultant reviewing industrial process documentation at a professional desk" style="width:100%;border-radius:var(--radius-lg);max-height:220px;object-fit:cover;" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── ANIMATIONS & SCROLL LOGIC ─────────────────────────── -->
+  <script>
+    try {
+      // Reveal on scroll
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const delay = el.dataset.delay || 0;
+              setTimeout(() => { el.classList.add('in'); }, Number(delay));
+              io.unobserve(el);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el, i) => {
+          io.observe(el);
+        });
+      } else {
+        revealEls.forEach(el => el.classList.add('in'));
+      }
+    } catch(e) {}
+
+    try {
+      // Pause animations on hidden tab
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          document.body.classList.add('paused');
+        } else {
+          document.body.classList.remove('paused');
+        }
+      });
+    } catch(e) {}
+  </script>
+
+  <style>
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
+    }
+  </style>
+
+  <!-- ── CONTACT FORM SCRIPT (isolated per OPERATING MODE) ─── -->
+  <script>
+    (function() {
+      const PROJECT_ID = "brykonchem-india-pvt-ltd";
+      var form = document.getElementById('contact-form');
+      var successEl = document.getElementById('form-success');
+      var errorEl = document.getElementById('form-error');
+      if (!form) return;
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var nameEl = document.getElementById('contact-name');
+        var emailEl = document.getElementById('contact-email');
+        var phoneEl = document.getElementById('contact-phone');
+        var companyEl = document.getElementById('contact-company');
+        var messageEl = document.getElementById('contact-message');
+        if (!nameEl || !emailEl || !messageEl) return;
+        var name = nameEl.value.trim();
+        var email = emailEl.value.trim();
+        var phone = phoneEl ? phoneEl.value.trim() : '';
+        var company = companyEl ? companyEl.value.trim() : '';
+        var message = messageEl.value.trim();
+        if (!name || !email || !message) {
+          if (errorEl) {
+            errorEl.style.display = 'block';
+            errorEl.textContent = 'Please fill in your name, email and message before submitting.';
+          }
+          return;
+        }
+        if (errorEl) errorEl.style.display = 'none';
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+        fetch('https://studio.b2botix.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId: PROJECT_ID, name: name, email: email, phone: phone, company: company, message: message })
+        })
+        .then(function(res) {
+          return res.json().then(function(data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function(result) {
+          if (result.ok) {
+            if (successEl) successEl.style.display = 'block';
+            form.reset();
+          } else {
+            var msg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly.';
+            if (errorEl) { errorEl.style.display = 'block'; errorEl.textContent = msg; }
+          }
+        })
+        .catch(function() {
+          if (errorEl) { errorEl.style.display = 'block'; errorEl.textContent = 'Unable to send your message. Please email us at devbratp@brykonchem.com or call +91 88056 38991.'; }
+        })
+        .finally(function() {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Discuss Your Process Challenge';
+          }
+        });
+      });
+    })();
+  </script><footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-accent, #011f55);
+      color: rgba(255, 255, 255, 0.85);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 4rem 2rem 2rem;
+    }
+
+    #footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    #footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #footer-brand {}
+
+    #footer-logo {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      height: 40px;
+    }
+
+    #footer-logo img {
+      height: 40px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      display: block;
+    }
+
+    #footer-tagline {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 28ch;
+      margin: 0 0 1.5rem;
+    }
+
+    #footer-contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      font-size: 0.8375rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.5;
+    }
+
+    .footer-contact-item svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      opacity: 0.7;
+    }
+
+    .footer-contact-item a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-contact-item a:hover {
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    .footer-col-heading {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin: 0 0 1.125rem;
+    }
+
+    #footer-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    #footer-nav ul a {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    #footer-nav ul a:hover {
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    #footer-address {}
+
+    #footer-address p {
+      font-size: 0.825rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.6);
+      margin: 0;
+    }
+
+    #footer-address .addr-label {
+      display: block;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.7375rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+      margin-top: 0.875rem;
+    }
+
+    #footer-address .addr-label:first-child {
+      margin-top: 0;
+    }
+
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    #footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.35);
+      margin: 0;
+    }
+
+    #footer-legal {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    #footer a:focus-visible {
+      outline: 2px solid var(--brand-accent-2, #027cfc);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 900px) {
+      #footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      #footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      #footer {
+        padding: 3rem 1.25rem 1.75rem;
+      }
+
+      #footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      #footer-brand {
+        grid-column: auto;
+      }
+
+      #footer-tagline {
+        max-width: none;
+      }
+
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-top">
+
+      <!-- Brand + Contact -->
+      <div id="footer-brand">
+        <a id="footer-logo" href="/" aria-label="Brykonchem India Pvt Ltd — Home">
+          <img
+            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/brykonchem-india-pvt-ltd.png"
+            alt="Brykonchem India Pvt Ltd"
+          >
+        </a>
+        <p id="footer-tagline">Precision specialty chemicals for industries where performance cannot be compromised.</p>
+        <div id="footer-contact-block">
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <a href="mailto:devbratp@brykonchem.com">devbratp@brykonchem.com</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.21 3.58 2 2 0 0 1 3.22 1.4h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.29 6.29l1.49-1.49a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href="tel:+918805638991">+91 88056 38991</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav id="footer-nav" aria-label="Footer navigation">
+        <p class="footer-col-heading">Navigate</p>
+        <ul role="list">
+          <li><a href="#problem-landscape">The Challenge</a></li>
+          <li><a href="#positioning-statement">Our Approach</a></li>
+          <li><a href="#methodology">How We Work</a></li>
+          <li><a href="#solutions-overview">Solutions</a></li>
+          <li><a href="#industries-served">Industries</a></li>
+          <li><a href="#why-brykonchem">Why Brykonchem</a></li>
+          <li><a href="#trust-proof">Trusted By</a></li>
+          <li><a href="#contact-cta">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Address -->
+      <div id="footer-address">
+        <p class="footer-col-heading">Our Locations</p>
+        <p>
+          <span class="addr-label">Registered Office</span>
+          A-406, Trademark Life Society,<br>
+          Shindewadi, Mulshi,<br>
+          Pune – 412115
+        </p>
+        <p>
+          <span class="addr-label">Factory</span>
+          Gat No. 303, Ghotawade,<br>
+          Taluka – Mulshi,<br>
+          Pune – 412115
+        </p>
+      </div>
+
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">&copy; <span id="footer-year">2024</span> Brykonchem India Pvt Ltd. All rights reserved.</p>
+      <p id="footer-legal">Specialty Chemical Manufacturer &amp; Supplier, India</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        // Set current year
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Smooth scroll for footer anchor links
+        var footerNav = document.getElementById('footer-nav');
+        if (footerNav) {
+          footerNav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+              var target = document.querySelector(this.getAttribute('href'));
+              if (target) {
+                e.preventDefault();
+                var offset = 80;
+                var top = target.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+              }
+            });
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+</body>
+</html>
+
