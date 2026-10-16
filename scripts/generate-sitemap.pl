@@ -1,20 +1,23 @@
 #!/usr/bin/env perl
-# Regenerates sitemap.xml from the homepage plus every HTML page in
-# pseo-pages/ (including pages the PSEO tool publishes later), and
-# pseo-sitemap.xml from the PSEO pages alone, so neither needs a manual edit. Each page's own <link rel="canonical"> is used as
+# Regenerates sitemap.xml from the main website pages (the homepage) and
+# pseo-sitemap.xml from every HTML page in pseo-pages/ (including pages the
+# PSEO tool publishes later), so neither needs a manual edit. PSEO URLs are
+# never listed in sitemap.xml. Each page's own <link rel="canonical"> is used as
 # its URL. Pages are skipped when they are broken (no <html>/<head>/<title>),
 # marked noindex, meta-refresh redirects, or canonicalise to a different URL
 # (duplicates). URLs are de-duplicated. lastmod is the page's last git commit
 # date. Each file is only rewritten when its content actually changes.
-# Run from the repo root:  perl scripts/generate-sitemap.pl
+# Run from the repo root:  perl scripts/generate-sitemap.pl [out-dir]
+# out-dir (default: repo root) writes the files elsewhere, e.g. for previews.
 use strict;
 use warnings;
 use File::Find;
 
 my $SITE     = 'https://brykonchem.in';
 my $PSEO_DIR = 'pseo-pages';
-my $OUT      = 'sitemap.xml';       # homepage + all PSEO pages
-my $PSEO_OUT = 'pseo-sitemap.xml';  # PSEO pages only
+my $OUT_DIR  = @ARGV ? $ARGV[0] : '.';
+my $OUT      = "$OUT_DIR/sitemap.xml";       # main website pages only
+my $PSEO_OUT = "$OUT_DIR/pseo-sitemap.xml";  # PSEO pages only
 
 # Homepage first, then PSEO pages in a stable order.
 my @files = ('index.html');
@@ -83,8 +86,9 @@ for my $file (@files) {
   push @entries, { loc => $url, lastmod => lastmod($rel) };
 }
 
-write_sitemap($OUT, @entries);
-write_sitemap($PSEO_OUT, grep { $_->{loc} =~ m{^\Q$SITE/$PSEO_DIR/\E}i } @entries);
+my $is_pseo = sub { $_[0]{loc} =~ m{^\Q$SITE/$PSEO_DIR/\E}i };
+write_sitemap($OUT,      grep { !$is_pseo->($_) } @entries);
+write_sitemap($PSEO_OUT, grep {  $is_pseo->($_) } @entries);
 
 sub write_sitemap {
   my ($file, @urls) = @_;
