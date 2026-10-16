@@ -1,0 +1,49 @@
+# Automatically adds Google Analytics 4 (gtag.js) to every HTML page pushed to
+# main — including PSEO pages committed directly by the AI publishing tool —
+# so no page ever needs a manual edit. The server (Caddy) auto-deploys main,
+# so the follow-up commit made here goes live the same way.
+name: Inject Google Analytics
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '**.htm']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Serialise runs so bursts of PSEO publishes don't race each other.
+concurrency:
+  group: inject-google-analytics
+  cancel-in-progress: false
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Inject gtag.js into pages missing it
+        run: perl scripts/inject-ga.pl
+
+      - name: Commit and push changes
+        run: |
+          if git diff --quiet -- '*.html' '*.htm'; then
+            echo "All pages already have Google Analytics."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' '*.htm'
+          git commit -m "chore(analytics): add GA4 gtag to new pages [skip ci]"
+          # main may have moved (e.g. another PSEO publish) — rebase and retry.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1

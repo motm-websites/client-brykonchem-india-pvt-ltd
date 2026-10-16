@@ -1,0 +1,57 @@
+# Regenerates sitemap.xml and pseo-sitemap.xml whenever the homepage or any
+# PSEO page changes on main — including pages committed directly by the AI
+# publishing tool — so new pages appear in https://brykonchem.in/sitemap.xml
+# and https://brykonchem.in/pseo-sitemap.xml with no manual edit. The
+# server (Caddy) auto-deploys main, so the follow-up commit made here goes live
+# the same way. A daily run also catches anything a skipped push missed.
+name: Update Sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'pseo-pages/**'
+      - 'scripts/generate-sitemap.pl'
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Serialise runs so bursts of PSEO publishes don't race each other.
+concurrency:
+  group: update-sitemap
+  cancel-in-progress: false
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0  # full history: lastmod comes from git commit dates
+
+      - name: Regenerate sitemap.xml and pseo-sitemap.xml
+        run: perl scripts/generate-sitemap.pl
+
+      - name: Commit and push changes
+        run: |
+          # status (not diff) so a not-yet-tracked sitemap file counts too.
+          if [ -z "$(git status --porcelain -- sitemap.xml pseo-sitemap.xml)" ]; then
+            echo "Sitemaps are already up to date."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -- sitemap.xml pseo-sitemap.xml
+          git commit -m "chore(seo): update sitemaps [skip ci]"
+          # main may have moved (e.g. another PSEO publish) — rebase and retry.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1

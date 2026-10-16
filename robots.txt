@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brykonchem.in/sitemap.xml
+Sitemap: https://brykonchem.in/pseo-sitemap.xml
