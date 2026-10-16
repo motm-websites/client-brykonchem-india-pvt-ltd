@@ -38,11 +38,21 @@ jobs:
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -- '*.html' '*.htm'
-          git commit -m "chore(analytics): add GA4 gtag to new pages [skip ci]"
-          # main may have moved (e.g. another PSEO publish) — rebase and retry.
+          # One commit per page, dated to that page's own last commit, so the
+          # sitemap's lastmod (each page's last commit date) is not changed by
+          # adding tracking — new PSEO pages keep their publication date.
+          git diff --name-only -z -- '*.html' '*.htm' | while IFS= read -r -d '' f; do
+            d=$(git log -1 --format=%cI -- "$f")
+            git add -- "$f"
+            GIT_AUTHOR_DATE="$d" GIT_COMMITTER_DATE="$d" \
+              git commit -q -m "chore(analytics): add GA4 gtag to $f [skip ci]"
+          done
+          # main may have moved (e.g. another PSEO publish) — rebase (keeping
+          # the dates above) and retry.
           for attempt in 1 2 3 4 5; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git fetch origin main \
+              && git rebase --committer-date-is-author-date origin/main \
+              && git push origin HEAD:main && exit 0
             echo "Push attempt $attempt failed; retrying..."
             sleep $((attempt * 5))
           done
