@@ -48,12 +48,23 @@ jobs:
               git commit -q -m "chore(analytics): add GA4 gtag to $f [skip ci]"
           done
           # main may have moved (e.g. another PSEO publish) — rebase (keeping
-          # the dates above) and retry.
+          # the dates above) onto the latest origin/main and retry the push.
           for attempt in 1 2 3 4 5; do
-            git fetch origin main \
-              && git rebase --committer-date-is-author-date origin/main \
-              && git push origin HEAD:main && exit 0
-            echo "Push attempt $attempt failed; retrying..."
+            if ! git fetch origin main; then
+              echo "Fetch attempt $attempt failed; retrying..."
+              sleep $((attempt * 5))
+              continue
+            fi
+            if ! git rebase --committer-date-is-author-date origin/main; then
+              git rebase --abort || true
+              echo "::error::Rebase onto origin/main failed (conflict); aborted. Resolve manually and re-run this workflow."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying from latest origin/main..."
             sleep $((attempt * 5))
           done
+          echo "::error::Could not push GA4 commits after 5 attempts."
           exit 1
