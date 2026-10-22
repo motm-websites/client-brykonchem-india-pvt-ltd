@@ -1,0 +1,33 @@
+# Brykonchem India Pvt Ltd
+
+> Application-focused process chemistry from Pune, India: CIP, membrane, cooling water, boiler, effluent treatment and hygiene chemistry for food, dairy, beverage, hospitality and industrial manufacturers. Brykonchem starts with the application, not the chemical.
+
+## Main pages
+
+- [Home](https://brykonchem.in/): Overview of Brykonchem's application-focused approach to industrial process chemistry and water treatment
+- [The Challenge](https://brykonchem.in/#problem-landscape): Common process problems such as residue buildup, fouling, scale and corrosion
+- [Our Approach](https://brykonchem.in/#positioning-statement): Why chemistry is matched to the application and operating conditions
+- [How We Work](https://brykonchem.in/#methodology): Step-by-step technical methodology
+- [Industries Served](https://brykonchem.in/#industries-served): Food processing, dairy, beverage, process industries, facility management and hospitality
+- [Why Brykonchem](https://brykonchem.in/#why-brykonchem): What differentiates Brykonchem as a technical partner
+- [Contact](https://brykonchem.in/#contact-cta): Discuss a process challenge with the technical team
+
+## Solutions
+
+- [Clean-in-Place (CIP) Solutions](https://brykonchem.in/#solution-cip)
+- [Membrane Performance Solutions](https://brykonchem.in/#solution-membrane)
+- [Cooling Water Performance Solutions](https://brykonchem.in/#solution-cooling-water)
+- [Boiler Reliability Solutions](https://brykonchem.in/#solution-boiler)
+- [Effluent Water Treatment Solutions](https://brykonchem.in/#solution-effluent)
+- [Hygiene & Sanitation Solutions](https://brykonchem.in/#solution-hygiene-sanitation)
+- [Custom Formulations and Tailored Process Solutions](https://brykonchem.in/#solution-custom)
+
+## Contact
+
+- Email: [devbratp@brykonchem.com](mailto:devbratp@brykonchem.com)
+- Phone: [+91 99752 45369](tel:+919975245369)
+
+## Optional
+
+- [Sitemap](https://brykonchem.in/sitemap.xml)
+- [Location and service pages sitemap](https://brykonchem.in/pseo-sitemap.xml): Local pages for specific services across Pune-area industrial locations
