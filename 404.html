@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | Brykonchem</title>
+  <meta name="description" content="The page you are looking for could not be found. Return to the Brykonchem homepage.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#011f55">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/brykonchem-siteicon-500x500.png">
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K9FP6YZ4YM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K9FP6YZ4YM');
+</script>
+
+  <style>
+    :root {
+      --brand-bg: #ffffff;
+      --brand-accent: #011f55;
+      --brand-accent-2: #027cfc;
+      --brand-accent-muted: rgba(1,31,85,0.08);
+      --brand-accent-border: rgba(1,31,85,0.18);
+      --font-display: 'Manrope', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --canvas: #f7f8fa;
+      --text-primary: #111111;
+      --text-secondary: #4a5568;
+      --radius: 10px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    header {
+      background: var(--brand-bg);
+      border-bottom: 1px solid rgba(1,31,85,0.1);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    .header-inner img { height: 54px; width: auto; max-width: 200px; object-fit: contain; }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px;
+      text-align: center;
+    }
+    .nf { max-width: 560px; }
+    .nf-code {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 14vw, 7.5rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--brand-accent);
+      letter-spacing: -0.02em;
+    }
+    .nf h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 16px 0 12px;
+    }
+    .nf p { color: var(--text-secondary); line-height: 1.75; margin: 0 auto 32px; }
+    .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 30px;
+      min-height: 44px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      transition: background var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn--primary { background: var(--brand-accent); color: #fff; box-shadow: 0 2px 12px rgba(1,31,85,0.22); }
+    .btn--primary:hover { background: var(--brand-accent-2); box-shadow: 0 4px 20px rgba(2,124,252,0.28); transform: translateY(-1px); }
+    .btn--outline { background: transparent; color: var(--brand-accent); border: 1.5px solid var(--brand-accent-border); }
+    .btn--outline:hover { background: var(--brand-accent-muted); border-color: var(--brand-accent); }
+
+    footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.75);
+      background: var(--brand-accent);
+    }
+
+    @media (max-width: 600px) {
+      .header-inner { padding: 0 16px; }
+      main { padding: 48px 16px; }
+      .nf-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="/" aria-label="Brykonchem Pvt Ltd — Home">
+        <img src="/assets/Brykonchem_Logo_400w.png" width="400" height="54" alt="Brykonchem Pvt Ltd">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="nf">
+      <div class="nf-code" aria-hidden="true">404</div>
+      <h1>Page not found</h1>
+      <p>The page you are looking for may have been moved, renamed or no longer exists. Head back to the homepage or get in touch with our technical team.</p>
+      <div class="nf-actions">
+        <a class="btn btn--primary" href="/">Back to Homepage</a>
+        <a class="btn btn--outline" href="/#contact-cta">Contact Us</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; Brykonchem India Pvt Ltd
+  </footer>
+</body>
+</html>
