@@ -5,7 +5,8 @@
 # never listed in sitemap.xml. Each page's own <link rel="canonical"> is used as
 # its URL. Pages are skipped when they are broken (no <html>/<head>/<title>),
 # marked noindex, meta-refresh redirects, or canonicalise to a different URL
-# (duplicates). URLs are de-duplicated. lastmod is the page's last git commit
+# (duplicates). URLs are de-duplicated. lastmod is the later of the page's JSON-LD
+# datePublished/dateModified, else its last git commit
 # date. Each file is only rewritten when its content actually changes.
 # Run from the repo root:  perl scripts/generate-sitemap.pl [out-dir]
 # out-dir (default: repo root) writes the files elsewhere, e.g. for previews.
@@ -83,7 +84,17 @@ for my $file (@files) {
   }
   next if $seen{lc $url}++;
 
-  push @entries, { loc => $url, lastmod => lastmod($rel) };
+  push @entries, { loc => $url, lastmod => schema_lastmod($html) || lastmod($rel) };
+}
+
+# PSEO pages carry their real dates in Article JSON-LD. Git dates get bumped by
+# bulk commits (GA injection, fixes), so prefer the later of datePublished /
+# dateModified from the schema; fall back to git only when neither exists.
+sub schema_lastmod {
+  my ($html) = @_;
+  my ($pub) = $html =~ /"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/;
+  my ($mod) = $html =~ /"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/;
+  return (sort grep { defined } $pub, $mod)[-1];
 }
 
 my $is_pseo = sub { $_[0]{loc} =~ m{^\Q$SITE/$PSEO_DIR/\E}i };
