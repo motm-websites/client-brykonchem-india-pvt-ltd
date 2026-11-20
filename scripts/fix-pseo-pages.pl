@@ -14,7 +14,9 @@
 #   - (re)generates one marked <head> block with Open Graph + Twitter tags,
 #     BreadcrumbList JSON-LD and the breadcrumb CSS, built from the page's own
 #     title, meta description, canonical URL and first article image
-# It never touches canonical URLs, analytics, page content or forms.
+#   - keeps 1 internal article link per anchor text, turning later repeats
+#     into plain text (same words, no link)
+# It never touches canonical URLs, analytics, forms or article wording.
 use strict;
 use warnings;
 
@@ -126,7 +128,11 @@ for my $file (@files) {
     $html =~ s{(<body\b.*?<main\b[^>]*>)}{$1$eol  $crumb}is;
   }
 
-  # 7. Generated <head> block (rebuilt every run so it tracks the page)
+  # 7. Repeated anchor text ("Some anchor texts are used more than once"):
+  # inside <main> only, so nav, footer and head JSON-LD are untouched.
+  $html =~ s{(<body\b.*?)(<main\b.*?</main>)}{$1 . dedupe_links($2)}ise;
+
+  # 8. Generated <head> block (rebuilt every run so it tracks the page)
   $html =~ s{$BLOCK_RE}{};
   my $block = head_block($html, $h1, $restored || $html =~ /<nav id="nav"/);
   $html =~ s{(</head>)}{$block$1}i;
@@ -203,6 +209,27 @@ sub head_block {
   $css .= '.pseo-page{padding-top:7rem}' if $has_header && $html =~ /<main class="pseo-page"/;
   push @l, "<style>$css</style>", '<!-- pseo-fix:end -->';
   return join($eol, @l) . $eol;
+}
+
+# Keeps the first internal link per anchor text; later repeats become their
+# inner HTML (same words and formatting, no link). Styled links (class="...",
+# e.g. CTA buttons), same-page #links and external links are left alone.
+sub dedupe_links {
+  my $main = shift;
+  my %seen;
+  $main =~ s{(<a\b([^>]*)>(.*?)</a>)}{
+    my ($a, $attrs, $inner) = ($1, $2, $3);
+    my ($href) = $attrs =~ m{\bhref="([^"]*)"};
+    my $text = trim(strip_tags($inner));
+    defined $href && is_internal($href) && $attrs !~ /\bclass=/ && $text ne ''
+      && $seen{$text}++ ? $inner : $a
+  }gise;
+  return $main;
+}
+sub is_internal {
+  my $h = shift;
+  return $h =~ m{^(https?:)?//(www\.)?brykonchem\.in(/|$)}i
+      || $h !~ m{^(\#|//|[a-z][a-z0-9+.-]*:)}i;
 }
 
 sub json_obj {
