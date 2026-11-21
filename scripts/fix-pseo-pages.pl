@@ -16,6 +16,7 @@
 #     title, meta description, canonical URL and first article image
 #   - keeps 1 internal article link per anchor text, turning later repeats
 #     into plain text (same words, no link)
+#   - renames the generic "Learn more" CTA button to "Request a Process Assessment"
 # It never touches canonical URLs, analytics, forms or article wording.
 use strict;
 use warnings;
@@ -131,6 +132,9 @@ for my $file (@files) {
   # 7. Repeated anchor text ("Some anchor texts are used more than once"):
   # inside <main> only, so nav, footer and head JSON-LD are untouched.
   $html =~ s{(<body\b.*?)(<main\b.*?</main>)}{$1 . dedupe_links($2)}ise;
+
+  # 7b. Generic "Learn more" CTA button -> descriptive anchor text
+  $html =~ s{(<a\b[^>]*\bclass="pseo-cta-button"[^>]*>)\s*Learn more\s*(</a>)}{$1Request a Process Assessment$2}gi;
 
   # 8. Generated <head> block (rebuilt every run so it tracks the page)
   $html =~ s{$BLOCK_RE}{};
