@@ -1934,6 +1934,8 @@ From process hygiene and CIP to membrane care, water treatment and facility hygi
         })
         .then(function(result) {
           if (result.ok) {
+            // try/catch: a tracking error must never fall through to .catch() and show the error message after a real success
+            try { if (window.oaiq) oaiq("measure", "lead_created", { type: "customer_action" }); } catch (_) {}
             if (successEl) successEl.style.display = 'block';
             form.reset();
           } else {
