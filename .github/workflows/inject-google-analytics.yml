@@ -30,6 +30,9 @@ jobs:
       - name: Inject gtag.js into pages missing it
         run: perl scripts/inject-ga.pl
 
+      - name: Inject OpenAI Pixel into pages missing it
+        run: perl scripts/inject-oai-pixel.pl
+
       - name: Commit and push changes
         run: |
           if git diff --quiet -- '*.html' '*.htm'; then
