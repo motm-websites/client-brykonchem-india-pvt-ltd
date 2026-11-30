@@ -1924,7 +1924,7 @@ From process hygiene and CIP to membrane care, water treatment and facility hygi
         if (errorEl) errorEl.style.display = 'none';
         var submitBtn = form.querySelector('button[type="submit"]');
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
-        fetch('https://studio.b2botix.ai/api/leads', {
+        fetch('https://studio.forgegrowth.agency/api/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ projectId: PROJECT_ID, name: name, email: email, phone: phone, company: company, message: message })
