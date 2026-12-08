@@ -1,0 +1,382 @@
+<nav id="nav">
+  <style>
+    html {
+      scroll-padding-top: 80px;
+    }
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+
+    #nav.scrolled {
+      border-color: rgba(1, 31, 85, 0.1);
+      box-shadow: 0 2px 24px rgba(1, 31, 85, 0.08);
+      background: var(--brand-bg, #ffffff);
+    }
+
+    #nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    #nav-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      height: 44px;
+    }
+
+    #nav-logo img {
+      height: 70px;
+      width: auto;
+      max-width: 200px;
+      object-fit: contain;
+      display: block;
+    }
+
+    #nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-links li {
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-links a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    #nav-links a:hover {
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    #nav-links a.nav-active {
+      color: var(--brand-accent, #011f55);
+      font-weight: 600;
+    }
+
+    #nav-cta {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.25rem;
+      background: var(--brand-accent, #011f55);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    #nav-cta a:hover {
+      background: var(--brand-accent-2, #027cfc);
+      transform: translateY(-1px);
+    }
+
+    #nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    #nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid rgba(1, 31, 85, 0.08);
+      box-shadow: 0 12px 32px rgba(1, 31, 85, 0.1);
+      padding: 1rem 2rem 1.5rem;
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
+      z-index: 999;
+    }
+
+    #nav-mobile-panel.open {
+      display: block;
+    }
+
+    #nav-mobile-panel ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav-mobile-panel ul li {
+      border-bottom: 1px solid rgba(1, 31, 85, 0.06);
+    }
+
+    #nav-mobile-panel ul li:last-child {
+      border-bottom: none;
+    }
+
+    #nav-mobile-panel ul a {
+      display: block;
+      padding: 0.875rem 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    #nav-mobile-panel ul a:hover {
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    #nav-mobile-cta {
+      margin-top: 1.25rem;
+    }
+
+    #nav-mobile-cta a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      background: var(--brand-accent, #011f55);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.2s ease;
+    }
+
+    #nav-mobile-cta a:hover {
+      background: var(--brand-accent-2, #027cfc);
+    }
+
+    @media (max-width: 1100px) {
+      #nav-links {
+        display: none;
+      }
+
+      #nav-cta {
+        display: none;
+      }
+
+      #nav-hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav-inner {
+        padding: 0 1.25rem;
+      }
+
+      #nav-mobile-panel {
+        padding: 1rem 1.25rem 1.5rem;
+      }
+    }
+
+    #nav a:focus-visible,
+    #nav button:focus-visible {
+      outline: 2px solid var(--brand-accent-2, #027cfc);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a id="nav-logo" href="/" aria-label="Brykonchem Pvt Ltd — Home">
+      <img
+        src="assets/Brykonchem_Logo_400w.png" width="400" height="54"
+        alt="Brykonchem Pvt Ltd"
+      >
+    </a>
+
+    <ul id="nav-links" role="list">
+      <li><a href="/#problem-landscape">The Challenge</a></li>
+      <li><a href="/#positioning-statement">Our Approach</a></li>
+      <li><a href="/#methodology">How We Work</a></li>
+      <li><a href="/#solutions-overview">Solutions</a></li>
+      <li><a href="/#industries-served">Industries</a></li>
+      <li><a href="/#why-brykonchem">Why Brykonchem</a></li>
+      <!-- <li><a href="/#trust-proof">Trusted By</a></li> -->
+    </ul>
+
+    <div id="nav-cta">
+      <a href="/#contact-cta">Contact Us</a>
+    </div>
+
+    <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile-panel" role="dialog" aria-label="Navigation menu">
+    <ul role="list">
+      <li><a href="/#problem-landscape">The Challenge</a></li>
+      <li><a href="/#positioning-statement">Our Approach</a></li>
+      <li><a href="/#methodology">How We Work</a></li>
+      <li><a href="/#solutions-overview">Solutions</a></li>
+      <li><a href="/#industries-served">Industries</a></li>
+      <li><a href="/#why-brykonchem">Why Brykonchem</a></li>
+      <!-- <li><a href="/#trust-proof">Trusted By</a></li> -->
+      <li><a href="/#contact-cta">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        var hamburger = document.getElementById('nav-hamburger');
+        var mobilePanel = document.getElementById('nav-mobile-panel');
+
+        // Scroll state
+        function onScroll() {
+          if (window.scrollY > 20) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Hamburger toggle
+        if (hamburger && mobilePanel) {
+          hamburger.addEventListener('click', function () {
+            var isOpen = mobilePanel.classList.toggle('open');
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+
+          // Close on link click inside mobile panel
+          mobilePanel.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobilePanel.classList.remove('open');
+              hamburger.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            });
+          });
+
+          // Close on outside click
+          document.addEventListener('click', function (e) {
+            if (!nav.contains(e.target)) {
+              mobilePanel.classList.remove('open');
+              hamburger.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        // Smooth scroll for anchor links
+        nav.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var hrefVal = this.getAttribute('href');
+            var hashIdx = hrefVal.indexOf('#');
+            var target = hashIdx === -1 ? null : document.getElementById(hrefVal.slice(hashIdx + 1));
+            if (target) {
+              e.preventDefault();
+              var offset = 80;
+              var top = target.getBoundingClientRect().top + window.scrollY - offset;
+              window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+          });
+        });
+
+        // Active link tracking
+        var allLinks = nav.querySelectorAll('a[href^="#"], a[href^="/#"]');
+        var sections = [];
+        allLinks.forEach(function (link) {
+          var hrefVal2 = link.getAttribute('href');
+          var hashIdx2 = hrefVal2.indexOf('#');
+          var id = hashIdx2 === -1 ? '' : hrefVal2.slice(hashIdx2 + 1);
+          var el = document.getElementById(id);
+          if (el) sections.push({ el: el, link: link });
+        });
+
+        function updateActive() {
+          var scrollY = window.scrollY + 100;
+          var current = null;
+          sections.forEach(function (s) {
+            if (s.el.offsetTop <= scrollY) {
+              current = s;
+            }
+          });
+          allLinks.forEach(function (l) { l.classList.remove('nav-active'); });
+          if (current) current.link.classList.add('nav-active');
+        }
+
+        window.addEventListener('scroll', updateActive, { passive: true });
+        updateActive();
+
+      } catch (e) {}
+    })();
+  </script>
+</nav>

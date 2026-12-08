@@ -1,0 +1,336 @@
+<footer id="footer">
+  <style>
+    #footer {
+      background: #ffffff;
+      color: var(--text-secondary, #4a5568);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      padding: 4rem 2rem 2rem;
+    }
+
+    #footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    #footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(1, 31, 85, 0.12);
+    }
+
+    #footer-brand {}
+
+    #footer-logo {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      height: 40px;
+    }
+
+    #footer-logo img {
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      /* filter: brightness(0) invert(1); */
+      display: block;
+    }
+
+    #footer-tagline {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-secondary, #4a5568);
+      max-width: 28ch;
+      margin: 0 0 1.5rem;
+    }
+
+    #footer-contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      font-size: 0.8375rem;
+      color: var(--text-secondary, #4a5568);
+      line-height: 1.5;
+    }
+
+    .footer-contact-item svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    .footer-contact-item a {
+      color: var(--brand-accent, #011f55);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-contact-item a:hover {
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(2, 124, 252, 0.08);
+      border: 1px solid rgba(1, 31, 85, 0.08);
+      color: var(--brand-accent, #011f55);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .footer-social a:hover {
+      background: rgba(2, 124, 252, 0.16);
+      border-color: rgba(2, 124, 252, 0.24);
+      box-shadow: 0 6px 14px rgba(1, 31, 85, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .footer-social a.is-linkedin:hover { color: #0a66c2; }
+    .footer-social a.is-instagram:hover { color: #e4405f; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .footer-social a { transition: none; }
+      .footer-social a:hover { transform: none; }
+    }
+
+    .footer-col-heading {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-accent, #011f55);
+      margin: 0 0 1.125rem;
+    }
+
+    #footer-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    #footer-nav ul a {
+      font-size: 0.875rem;
+      color: var(--text-secondary, #4a5568);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    #footer-nav ul a:hover {
+      color: var(--brand-accent-2, #027cfc);
+    }
+
+    #footer-address {}
+
+    #footer-address p {
+      font-size: 0.825rem;
+      line-height: 1.7;
+      color: var(--text-secondary, #4a5568);
+      margin: 12px 0px 12px 0px;
+    }
+
+    #footer-address .addr-label {
+      display: block;
+      font-weight: 600;
+      color: var(--brand-accent, #011f55);
+      font-size: 0.7375rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+      margin-top: 0.875rem;
+    }
+
+    #footer-address .addr-label:first-child {
+      margin-top: 0;
+    }
+
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    #footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-secondary, #4a5568);
+      margin: 0;
+    }
+
+    #footer-legal {
+      font-size: 0.8rem;
+      color: var(--text-secondary, #4a5568);
+    }
+
+    #footer a:focus-visible {
+      outline: 2px solid var(--brand-accent-2, #027cfc);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 900px) {
+      #footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      #footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      #footer {
+        padding: 3rem 1.25rem 1.75rem;
+      }
+
+      #footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      #footer-brand {
+        grid-column: auto;
+      }
+
+      #footer-tagline {
+        max-width: none;
+      }
+
+      #footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-top">
+
+      <!-- Brand + Contact -->
+      <div id="footer-brand">
+        <a id="footer-logo" href="/" aria-label="Brykonchem Pvt Ltd — Home">
+          <img loading="lazy" decoding="async"
+            src="assets/Brykonchem_Logo_400w.png" width="400" height="54"
+            alt="Brykonchem Pvt Ltd"
+          >
+        </a>
+        <p id="footer-tagline">Trusted Partner for Process Hygiene, Cleaning & Water Treatment Solutions for Food, Dairy, Beverage & Industrial Applications</p>
+        <div id="footer-contact-block">
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <a href="mailto:devbratp@brykonchem.com">devbratp@brykonchem.com</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.21 3.58 2 2 0 0 1 3.22 1.4h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.29 6.29l1.49-1.49a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <a href="tel:+919975245369">+919975245369</a>
+          </div>
+        </div>
+        <div class="footer-social" role="group" aria-label="Brykonchem on social media">
+          <a class="is-linkedin" href="https://www.linkedin.com/company/brykonchem-india-pvt-ltd-9/" target="_blank" rel="noopener noreferrer" aria-label="Brykonchem on LinkedIn (opens in a new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a class="is-instagram" href="https://www.instagram.com/brykonchemindia" target="_blank" rel="noopener noreferrer" aria-label="Brykonchem on Instagram (opens in a new tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav id="footer-nav" aria-label="Footer navigation">
+        <p class="footer-col-heading">Navigate</p>
+        <ul role="list">
+          <li><a href="/#problem-landscape">The Challenge</a></li>
+          <li><a href="/#positioning-statement">Our Approach</a></li>
+          <li><a href="/#methodology">How We Work</a></li>
+          <li><a href="/#solutions-overview">Solutions</a></li>
+          <li><a href="/#industries-served">Industries</a></li>
+          <li><a href="/#why-brykonchem">Why Brykonchem</a></li>
+          <li><a href="/#trust-proof">Trusted By</a></li>
+          <li><a href="/#contact-cta">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Address -->
+      <div id="footer-address">
+        <p class="footer-col-heading">Our Locations</p>
+        <p>
+          <span class="addr-label">Registered Office</span>
+          A-406, Trademark Life Society,<br>
+          Shindewadi, Mulshi,<br>
+          Pune – 412115
+        </p>
+        <p>
+          <span class="addr-label">Factory</span>
+          Gat No. 303, Ghotawade,<br>
+          Taluka – Mulshi,<br>
+          Pune – 412115
+        </p>
+      </div>
+
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">&copy; <span id="footer-year">2024</span> Brykonchem Pvt Ltd. All rights reserved.</p>
+      <p id="footer-legal">Specialty Chemical Manufacturer &amp; Supplier, India</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        // Set current year
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Smooth scroll for footer anchor links
+        var footerNav = document.getElementById('footer-nav');
+        if (footerNav) {
+          footerNav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+              var target = document.querySelector(this.getAttribute('href'));
+              if (target) {
+                e.preventDefault();
+                var offset = 80;
+                var top = target.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+              }
+            });
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</footer>
