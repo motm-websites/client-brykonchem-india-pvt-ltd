@@ -55,7 +55,8 @@ my $CSS_HREF = '/assets/css/pseo.css';
 # CSS the pSEO tool's "prose" template ships. Pages carrying exactly one of
 # these get the shared stylesheet instead; anything else stays inline.
 my %KNOWN_CSS = map { $_ => 1 } qw(
-  CSS_HASHES_PLACEHOLDER
+  b21d234af06596c9715ff7d636ee46f8
+  1480d31e6f800086850b846974aadc3f
 );
 my $BLOCK_RE = qr{[ \t]*<!-- pseo-fix:start .*?<!-- pseo-fix:end -->[ \t]*\r?\n?}s;
 
@@ -533,7 +534,12 @@ sub perf {
   # Lazy-load every article image except the first.
   edit_main($h, sub {
     my $n = 0;
-    s{<img\b([^>]*)>}{ my $a = $1; $n++ == 0 || $a =~ /\bloading=/ ? "<img$a>" : "<img loading=\"lazy\" decoding=\"async\"$a>" }ge;
+    s{<img\b([^>]*)>}{
+      my $a = $1;
+      if ($n++ == 0) { $a =~ s/\s+loading="lazy"//; "<img$a>" }   # first image: load eagerly
+      elsif ($a =~ /\bloading=/) { "<img$a>" }
+      else { "<img loading=\"lazy\" decoding=\"async\"$a>" }
+    }ge;
   });
 }
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
+<script>document.documentElement.className=document.documentElement.className.replace(/\bno-js\b/,'js');</script>
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -691,14 +692,15 @@
     }
 
     /* ── ANIMATED ENTRANCE ──────────────────────────────────── */
-    .reveal {
+    /* Hidden only when JS is running (html.js), so content shows without JS. */
+    .js .reveal {
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.62s var(--ease-out), transform 0.62s var(--ease-out);
     }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    .js .reveal.in { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
     }
 
     /* ── SECTION DIVIDERS ───────────────────────────────────── */
@@ -1873,7 +1875,10 @@ From CIP and membrane cleaning to descaling, sanitation and facility hygiene, ou
       } else {
         revealEls.forEach(el => el.classList.add('in'));
       }
-    } catch(e) {}
+    } catch(e) {
+      // Never leave content hidden if the reveal set-up fails.
+      document.documentElement.classList.remove('js');
+    }
 
     try {
       // Pause animations on hidden tab
