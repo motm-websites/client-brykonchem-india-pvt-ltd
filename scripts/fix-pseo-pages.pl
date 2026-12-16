@@ -71,6 +71,11 @@ my @CORP = (
   [surface   => qr/\b(?:surface|multi-?purpose) cleaning\b/i,         'https://brykonchem.com/cip-chemicals/general-surface-multipurpose-cleaning/'],
   [sanitise  => qr/\bsanitization\b|\bsanitisation\b|\bdisinfection\b/i, 'https://brykonchem.com/cip-chemicals/sanitization-disinfection/'],
   [hygiene   => qr/\bhygiene (?:and|&amp;) sanitation\b|\bhand hygiene\b/i, 'https://brykonchem.com/hygiene-sanitation-solutions/'],
+  [boiler    => qr/\bboiler (?:water )?treatment\b|\boxygen scavengers?\b/i, 'https://brykonchem.com/boiler-water-treatment-solutions/'],
+  [cooling   => qr/\bcooling (?:tower |water )?treatment\b|\bbiodispersants?\b/i, 'https://brykonchem.com/cooling-water-performance-solutions/'],
+  [effluent  => qr/\beffluent treatment\b|\bwastewater treatment\b|\bcoagulants?\b/i, 'https://brykonchem.com/effluent-wastewater-treatment-solutions/'],
+  [antiscal  => qr/\bantiscalants?\b/i, 'https://brykonchem.com/ro-membrane-treatment-care-solutions/'],
+  [conveyor  => qr/\bconveyor lubricants?\b|\bconveyor lubrication\b/i, 'https://brykonchem.com/cip-chemicals/hygiene-process-support/'],
 );
 my $RO_CORP = 'https://brykonchem.com/ro-membrane-treatment-care-solutions/';
 
@@ -376,8 +381,9 @@ BEGIN {
   %TOPIC = (
     dairy => [qw(dairy milk)], beverage => [qw(beverage bottle brewery)], food => [qw(food)],
     hospitality => [qw(hotel housekeeping hospitality canteen)], membrane => [qw(ro membrane nf uf)],
-    boiler => [qw(boiler)], cooling => [qw(cooling)], cip => [qw(cip clean-in-place place)],
-    sanitation => [qw(sanitizer sanitation disinfectant hygiene hand)], conveyor => [qw(conveyor belt belts)],
+    boiler => [qw(boiler)], cooling => [qw(cooling)], effluent => [qw(effluent wastewater etp coagulant flocculant)],
+    water => [qw(water antiscalant)], cip => [qw(cip clean-in-place place)],
+    sanitation => [qw(sanitizer sanitation disinfectant hygiene hand)], conveyor => [qw(conveyor belt belts lubricant)],
     floor => [qw(floor)], acid => [qw(acid descaling mineral passivation)], alkaline => [qw(alkaline alkalinity)],
     commercial => [qw(manufacturer manufacturers supplier suppliers dealer dealers distributor bulk)],
     industrial => [qw(industrial plants manufacturing degreasing)],
@@ -435,7 +441,10 @@ sub related_map {
       $slot{$hst} = $i;
       push @hosts, $hst;
     }
-    @hosts = sort { $score{$b}{$low} <=> $score{$a}{$low} || $a cmp $b } @hosts;
+    # Least relevance lost first: (fit of the under-linked page) minus (fit of
+    # the pick it replaces); then the better fit; then name for stability.
+    my %loss = map { ($_ => $score{$_}{$low} - $score{$_}{ $pick{$_}[ $slot{$_} ] }) } @hosts;
+    @hosts = sort { $loss{$b} <=> $loss{$a} || $score{$b}{$low} <=> $score{$a}{$low} || $a cmp $b } @hosts;
     my $host = $hosts[0] or last;
     $pick{$host}[ $slot{$host} ] = $low;
     my $hs = $score{$host};
