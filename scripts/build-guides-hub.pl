@@ -130,6 +130,7 @@ $px
 <script type="application/ld+json">$itemlist</script>
 <style>
 :root{--brand-accent:#011f55;--brand-accent-2:#027cfc;--text-primary:#111;--text-secondary:#4a5568;--canvas:#f7f8fa;--line:rgba(1,31,85,.16);--font-display:'Manrope',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
 body{margin:0;font-family:var(--font-body);color:var(--text-primary);background:#fff}
 .hub{max-width:1180px;margin:0 auto;padding:7.5rem 1.5rem 4rem}
 .hub-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.25rem;padding:0;font-size:.875rem;color:var(--text-secondary)}
