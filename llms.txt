@@ -1,33 +1,102 @@
-# Brykonchem India Pvt Ltd
+# ProcessClean by Brykonchem
 
-> Application-focused process chemistry from Pune, India: CIP, membrane, cooling water, boiler, effluent treatment and hygiene chemistry for food, dairy, beverage, hospitality and industrial manufacturers. Brykonchem starts with the application, not the chemical.
+> ProcessClean is a brand of Brykonchem India Pvt. Ltd., a manufacturer of process cleaning and hygiene chemicals in Mulshi, Pune, India. It supplies cleaning chemistry and application support to food, dairy, beverage, brewery, industrial, hospitality and facility customers, starting from the application rather than the chemical.
 
-## Main pages
+## What ProcessClean supplies
 
-- [Home](https://brykonchem.in/): Overview of Brykonchem's application-focused approach to industrial process chemistry and water treatment
-- [The Challenge](https://brykonchem.in/#problem-landscape): Common process problems such as residue buildup, fouling, scale and corrosion
-- [Our Approach](https://brykonchem.in/#positioning-statement): Why chemistry is matched to the application and operating conditions
-- [How We Work](https://brykonchem.in/#methodology): Step-by-step technical methodology
-- [Industries Served](https://brykonchem.in/#industries-served): Food processing, dairy, beverage, process industries, facility management and hospitality
-- [Why Brykonchem](https://brykonchem.in/#why-brykonchem): What differentiates Brykonchem as a technical partner
-- [Contact](https://brykonchem.in/#contact-cta): Discuss a process challenge with the technical team
+- CIP chemicals: alkaline cleaners, acid cleaners and descalers, passivation chemicals and CIP sanitisers
+- Membrane cleaning chemicals for RO, UF and NF systems
+- Boiler and cooling tower descaling and cleaning chemicals for planned cleans
+- Bottle washer chemicals for beverage packaging lines
+- Food, dairy, beverage and brewery plant cleaning, including foam and open-plant cleaning
+- Sanitisers, disinfectants and hand hygiene products
+- Floor, conveyor, surface and heavy-duty cleaners
+- Hotel housekeeping, canteen and facility cleaning products
+- Custom cleaning formulations
 
-## Solutions
+ProcessClean does not supply ongoing water-treatment dosing chemicals (boiler internal treatment, oxygen scavengers, scale or corrosion inhibitors, cooling water biocides, RO antiscalants), effluent or ETP chemicals, or conveyor lubricants.
 
-- [Clean-in-Place (CIP) Solutions](https://brykonchem.in/#solution-cip)
-- [Membrane Performance Solutions](https://brykonchem.in/#solution-membrane)
-- [Cooling Water Performance Solutions](https://brykonchem.in/#solution-cooling-water)
-- [Boiler Reliability Solutions](https://brykonchem.in/#solution-boiler)
-- [Effluent Water Treatment Solutions](https://brykonchem.in/#solution-effluent)
-- [Hygiene & Sanitation Solutions](https://brykonchem.in/#solution-hygiene-sanitation)
-- [Custom Formulations and Tailored Process Solutions](https://brykonchem.in/#solution-custom)
+## Company
+
+- Brand: ProcessClean by Brykonchem (https://brykonchem.in/)
+- Legal name and parent company: Brykonchem India Pvt. Ltd. (https://brykonchem.com/)
+- Registered Office: A-406, Trademark Life Society, Shindewadi, Mulshi, Pune â 412115, Maharashtra, India
+- Factory: Gat No. 303, Ghotawade, Taluka â Mulshi, Pune â 412115, Maharashtra, India
 
 ## Contact
 
-- Email: [devbratp@brykonchem.com](mailto:devbratp@brykonchem.com)
 - Phone: [+91 99752 45369](tel:+919975245369)
+- WhatsApp: [+91 86001 37420](https://wa.me/918600137420)
+- Email: [devbratp@brykonchem.com](mailto:devbratp@brykonchem.com)
+- Enquiry form: [https://brykonchem.in/#contact-cta](https://brykonchem.in/#contact-cta)
+
+## Main pages
+
+- [Home](https://brykonchem.in/): Process cleaning and hygiene chemicals from ProcessClean by Brykonchem
+- [CIP solutions](https://brykonchem.in/#solution-cip)
+- [Membrane cleaning (RO, UF, NF)](https://brykonchem.in/#solution-membrane)
+- [Boiler and cooling tower descaling](https://brykonchem.in/#solution-descaling)
+- [Hygiene and sanitation](https://brykonchem.in/#solution-hygiene-sanitation)
+- [Facility, hotel and canteen cleaning](https://brykonchem.in/#solution-facility)
+- [Custom formulations](https://brykonchem.in/#solution-custom)
+- [Process cleaning guides](https://brykonchem.in/pseo-pages/): All guides on one page
+
+## Guides
+
+- [Acid CIP Cleaner Selection for Mineral Scale](https://brykonchem.in/pseo-pages/how-to-choose-an-acid-cip-cleaner-for-mineral-deposit-removal.html): How to Choose an Acid CIP Cleaner for Mineral Deposit Removal: compare deposit chemistry, material compatibility, CIP conditions, and safety.
+- [Alkaline Cleaning for Dairy Fat & Protein](https://brykonchem.in/pseo-pages/alkaline-cleaning-in-dairy-plants-for-fat-and-protein-residues.html): Learn how Alkaline Cleaning in Dairy Plants for Fat and Protein Residues depends on soil, temperature, time, flow, water quality and verification.
+- [Beverage Sanitizer Supplier for Panvel](https://brykonchem.in/pseo-pages/beverage-plant-sanitizer-supplier-in-panvel.html): Beverage plant sanitizers for Panvel and Navi Mumbai lines: tank, filler and CIP sanitising chosen for your process. Ask for a recommendation.
+- [Boiler Descaling Chemical Supplier in Pune](https://brykonchem.in/pseo-pages/boiler-descaling-chemical-supplier-pune.html): Boiler descaling chemicals made in Pune for removing hardness scale from industrial boilers, with procedure and safety support. Send us your details.
+- [Boiler Descaling Procedure: Steps and Safety](https://brykonchem.in/pseo-pages/boiler-descaling-procedure.html): A step-by-step boiler descaling procedure: inspection, isolation, acid cleaning, neutralising, flushing and checks. Read it, then plan your clean.
+- [Bulk Cleaning Chemicals Supplier in Mumbai](https://brykonchem.in/pseo-pages/bulk-cleaning-chemicals-supplier-in-mumbai.html): Choose a Bulk Cleaning Chemicals Supplier in Mumbai with an application-led process for CIP, hygiene, membrane care and water systems.
+- [CIP Chemical Manufacturer and Supplier, Pune](https://brykonchem.in/pseo-pages/cip-chemical-manufacturer-and-supplier-in-pune.html): CIP Chemical Manufacturer and Supplier in Pune: explore selection factors, compatibility checks and the details to include in a supply enquiry.
+- [Canteen Cleaning Chemicals for Pune IT Parks](https://brykonchem.in/pseo-pages/canteen-cleaning-chemicals-in-kharadi-it-park-canteens.html): Kitchen, dishwash, floor and sanitising chemicals for IT-park canteens in Kharadi, Hinjewadi and Magarpatta. Plan your cleaning and ask for support.
+- [Choosing Cleaning Chemicals for Food Plants](https://brykonchem.in/pseo-pages/how-to-choose-cleaning-chemicals-for-food-processing-plants.html): Learn How to Choose Cleaning Chemicals for Food Processing Plants by matching soils, water, equipment, food safety and CIP conditions.
+- [Cleaning Chemical Dealers vs Direct in Pune](https://brykonchem.in/pseo-pages/top-cleaning-chemical-dealers-in-pune.html): Buying cleaning chemicals in Pune? Compare dealers with buying direct from a manufacturer on support, trials, custom formulation and consistency.
+- [Cleaning Chemical Manufacturer in Pune](https://brykonchem.in/pseo-pages/cleaning-chemical-manufacturers-in-pune.html): Process cleaning and hygiene chemicals made in Mulshi, Pune for food, dairy, beverage and industrial plants. Call or WhatsApp our technical team.
+- [Cleaning Chemicals Supplier for Maharashtra](https://brykonchem.in/pseo-pages/cleaning-chemicals-distributor-in-maharashtra.html): Cleaning and hygiene chemicals from a Pune manufacturer for plants in Nashik, Chh. Sambhajinagar, Kolhapur and Satara. Ask about dispatch today.
+- [Cleaning Chemicals for Commercial Facilities](https://brykonchem.in/pseo-pages/how-to-choose-the-right-cleaning-chemicals-for-your-business.html): Choose cleaning chemicals for offices, hospitals, institutions and malls by surface, soil and routine. See the options and ask for a facility plan.
+- [Controlling Detergent Strength in Dairy CIP](https://brykonchem.in/pseo-pages/alkalinity-in-dairy-cleaning-why-it-matters-and-how-to-control-it.html): Keep dairy CIP detergent at the right strength with titration, conductivity checks and simple records. Learn the routine and ask for a CIP review.
+- [Conveyor Belt Cleaning Chemicals by Material](https://brykonchem.in/pseo-pages/best-cleaning-chemicals-for-conveyor-belts-in-food-processing.html): Match conveyor belt cleaners to PU, PVC, modular plastic or steel belts and to fat, protein or sugar soil. Compare options and ask for advice.
+- [Cooling Tower Cleaning and Descaling Guide](https://brykonchem.in/pseo-pages/cooling-tower-water-treatment.html): When to clean a cooling tower, online vs offline cleaning, descaling chemistry, a safe procedure and post-clean checks. Read the guide and plan.
+- [Cooling Tower Descaling Chemicals, Pune](https://brykonchem.in/pseo-pages/cooling-tower-chemical-supplier-in-pune.html): Cooling tower descaling and cleaning chemicals made in Pune for fills, basins and heat exchangers. Plan a safe, planned clean and request a quote.
+- [Dairy CIP Chemicals Supplier in Pune](https://brykonchem.in/pseo-pages/dairy-cip-chemicals-supplier-in-pune-pune-plant-buyer-guide.html): Use this Dairy CIP Chemicals Supplier in Pune: Pune Plant Buyer Guide to assess chemistry, technical support, and CIP program fit.
+- [Dairy CIP Cleaning Chemicals in India](https://brykonchem.in/pseo-pages/cip-cleaning-chemicals-for-dairy-processing-plants-in-india.html): CIP Cleaning Chemicals for Dairy Processing Plants in India: select alkaline and acid cleaners, plan rinse stages, and verify cleaning safely.
+- [Dairy Cleaning Chemicals Manufacturer, India](https://brykonchem.in/pseo-pages/dairy-cleaning-chemicals-manufacturer-supplier-in-india.html): Choose a Dairy Cleaning Chemicals Manufacturer & Supplier in india for CIP, membrane cleaning and hygiene matched to dairy plant conditions.
+- [Dairy NF and UF Membrane Cleaning Chemicals](https://brykonchem.in/pseo-pages/dairy-membrane-cleaning-chemicals-for-nf-and-uf-plants-in-pune.html): Explore dairy membrane cleaning chemicals for NF and UF plants in Pune, mapped to protein, fat, mineral scale and biofilm fouling.
+- [Dairy Plant Cleaning Checklist by Area](https://brykonchem.in/pseo-pages/dairy-plant-cleaning-procedures-a-practical-sanitation-checklist.html): A dairy plant cleaning checklist for tanks, pasteurisers, fillers, floors and drains, with daily and weekly tasks. Use it and ask for a review.
+- [Evaluating Cleaning Chemical Manufacturers](https://brykonchem.in/pseo-pages/industrial-cleaning-chemicals-manufacturers-in-india.html): How to evaluate an industrial cleaning chemicals manufacturer: plant visit, QC, SDS and COA, trials, consistency and support. Use the checklist.
+- [Food Conveyor Belt Cleaning Procedure](https://brykonchem.in/pseo-pages/food-conveyor-belt-cleaning.html): Learn how to plan food conveyor belt cleaning by soil, belt material and sanitation verification, with chemistry and process considerations.
+- [Food Plant Cleaning Chemicals Supplier, Pune](https://brykonchem.in/pseo-pages/food-plant-cleaning-chemicals-supplier-in-pune.html): Find a food plant cleaning chemicals supplier in Pune for CIP, equipment, floor, degreasing and disinfection applications.
+- [Hotel Housekeeping Chemicals Supplier, Pune](https://brykonchem.in/pseo-pages/hotel-housekeeping-chemicals-supplier-in-pune.html): Choose a hotel housekeeping chemicals supplier in Pune. Explore Brykonchem hygiene, sanitation, application assessment and product enquiry support.
+- [Plant Cleaning Chemicals for Pimpri-Chinchwad](https://brykonchem.in/pseo-pages/industrial-cleaning-chemicals-dealer-in-pimpri-chinchwad.html): Degreasers, heavy-duty and floor cleaners for engineering, auto and food units in Pimpri-Chinchwad and Bhosari. Get supply from our Pune plant.
+- [RO Membrane Cleaning Chemicals Supplier, Pune](https://brykonchem.in/pseo-pages/ro-membrane-cleaning-chemicals-supplier-in-pune.html): Find an RO Membrane Cleaning Chemicals Supplier in pune that assesses foulants, membrane limits, cleaning conditions and support needs.
+- [RO Membrane Cleaning Chemicals by Foulant](https://brykonchem.in/pseo-pages/ro-membrane-cleaning-chemicals.html): Pick RO membrane cleaning chemicals by foulant: scale, metal oxides, organics, biofilm and silt, within membrane limits. Read the buyer guide.
+- [RO Membrane Cleaning for Pune Beverage Plants](https://brykonchem.in/pseo-pages/ro-membrane-chemicals-for-beverage-plants-in-pune.html): Clean RO membranes in Pune beverage plants: spot fouling early, pick cleaners by foulant and protect product water quality. Ask for a review.
+- [What Clean-in-Place (CIP) Is and How It Works](https://brykonchem.in/pseo-pages/what-is-clean-in-place-cip-cleaning-and-how-does-it-work.html): What Is Clean-in-Place (CIP) Cleaning and How Does It Work? Explore cycle stages, operating factors, verification, and sanitization.
+- [Bottle Washer Chemicals Supplier in Pune](https://brykonchem.in/pseo-pages/bottle-washer-chemicals-supplier-pune.html): Get bottle washer chemicals supplier pune guidance from Brykonchem for beverage lines, including selection factors and enquiry details.
+- [CIP Acid Cleaners for Protein Deposits](https://brykonchem.in/pseo-pages/cip-acid-cleaner-for-protein-deposits.html): Choose a CIP acid cleaner for protein deposits by separating protein soils from mineral scale, then checking water hardness, metallurgy and rinse needs.
+- [CIP Passivation Chemicals for Food Plants](https://brykonchem.in/pseo-pages/cip-passivation-chemicals-for-food-plants.html): Compare CIP passivation chemicals for food plants, including nitric and citric options, compatibility checks, rinse validation and enquiry support.
+- [Dairy Equipment Sanitizer Supplier in Pune](https://brykonchem.in/pseo-pages/dairy-equipment-sanitizer-supplier-pune.html): Dairy equipment sanitizer supplier pune: discuss sanitation needs for CIP, tanks, pipelines and food-contact equipment with Brykonchem.
+- [Alkaline vs Acid CIP Phases in Dairy Plants](https://brykonchem.in/pseo-pages/alkaline-vs-acid-cip-phase-in-dairy-plants.html): Compare alkaline vs acid CIP phase in dairy plants: soils removed, cycle order, risks of skipping phases, and validated operating controls.
+- [Sanitizer vs Disinfectant in Food Plants](https://brykonchem.in/pseo-pages/sanitizer-vs-disinfectant-in-food-industry.html): Compare sanitizer vs disinfectant in food industry, including food-contact use, rinsing, contact time, cleaning, and verification.
+- [Food Grade Sanitizer Manufacturers in India](https://brykonchem.in/pseo-pages/food-grade-sanitizer-manufacturers-in-india.html): Choose food grade sanitizer manufacturers in India with guidance on food-contact use, dosing, rinse decisions and sanitation verification for plants.
+- [The 5 Major Chemical Cleaning Agents](https://brykonchem.in/pseo-pages/what-are-the-5-major-chemical-cleaning-agents.html): What are the 5 major chemical cleaning agents? Compare soils removed, applications, limits and safe selection for industrial cleaning.
+- [Brewery Cleaning Chemicals for Mumbai](https://brykonchem.in/pseo-pages/top-cleaning-chemicals-for-brewery-industry-in-mumbai.html): Compare Top Cleaning Chemicals For Brewery Industry in Mumbai by brewery soil, CIP duty, sanitation needs, water quality and selection criteria.
+- [Cleaning and Sanitation in the Dairy Industry](https://brykonchem.in/pseo-pages/cleaning-and-sanitation-in-dairy-industry.html): Learn how cleaning and sanitation in dairy industry programs combine CIP, surface hygiene, verification and process-specific chemistry.
+- [CIP Cleaning in Food and Beverage Plants](https://brykonchem.in/pseo-pages/cip-cleaning-in-food-beverage-processing-plants.html): Learn how CIP Cleaning in Food & Beverage Processing Plants should match soils, chemistry, flow, validation and operating controls.
+- [RO Plant Cleaning Chemicals, Ranjangaon MIDC](https://brykonchem.in/pseo-pages/ro-plant-cleaning-chemicals-in-ranjangaon-midc.html): Learn how to select RO plant cleaning chemicals in Ranjangaon MIDC based on foulants, water quality, cleaning steps and membrane compatibility.
+- [Beverage Plant Sanitizer Supplier in Pune](https://brykonchem.in/pseo-pages/beverage-plant-sanitizer-supplier-in-pune.html): Find a beverage plant sanitizer supplier in Pune for CIP, food-contact surfaces and packaging hygiene. Compare selection and safety documents.
+- [Floor Cleaning Chemicals for Manufacturing](https://brykonchem.in/pseo-pages/floor-cleaning-chemicals-for-manufacturing-plants.html): Learn how to select Floor Cleaning Chemicals for Manufacturing Plants based on soil, flooring, safety, water quality and cleaning conditions.
+- [Conveyor & Floor Cleaning Chemicals, Talegaon](https://brykonchem.in/pseo-pages/conveyor-and-floor-cleaning-chemicals-in-talegaon.html): Explore conveyor and floor cleaning chemicals in talegaon, with soil-based selection, application controls and technical support for process facilities.
+- [Beverage Cleaning Chemicals for Hadapsar](https://brykonchem.in/pseo-pages/beverage-plant-cleaning-chemicals-in-hadapsar.html): Compare beverage plant cleaning chemicals in hadapsar by soil, CIP conditions, water quality, compatibility and trial verification.
+- [Food Factory Cleaning Chemicals, Ranjangaon](https://brykonchem.in/pseo-pages/bulk-food-factory-cleaning-chemicals-in-ranjangaon.html): Choose Bulk Food Factory Cleaning Chemicals in Ranjangaon by matching soil types, food safety needs, dilution controls and supplier documentation.
+- [Hand Hygiene in Food Plants: Wash Stations](https://brykonchem.in/pseo-pages/hand-hygiene-in-food-plants-wash-stations-and-routine.html): Learn how to design Hand Hygiene in Food Plants: Wash Stations and Routine, including placement, behavior, verification, and improvement.
+- [Hotel Cleaning Chemicals Supplier Checklist](https://brykonchem.in/pseo-pages/hotel-cleaning-chemicals-supplier-what-buyers-should-check.html): A hotel cleaning chemicals supplier: what buyers should check before buying, from SDSs and dilution to packaging, delivery, cost, and support.
+- [Beverage CIP Chemicals Supplier in Ranjangaon](https://brykonchem.in/pseo-pages/beverage-cip-chemicals-supplier-in-ranjangaon.html): Choose a beverage CIP chemicals supplier in Ranjangaon with guidance on cleaning stages, product selection, safety documents, and quote enquiries.
+- [Hotel Housekeeping Chemicals for Mumbai](https://brykonchem.in/pseo-pages/hotel-housekeeping-chemicals-suppliers-in-mumbai.html): Compare hotel housekeeping chemicals suppliers in Mumbai, with product categories, hotel use cases and practical supplier selection checks.
 
 ## Optional
 
 - [Sitemap](https://brykonchem.in/sitemap.xml)
-- [Location and service pages sitemap](https://brykonchem.in/pseo-sitemap.xml): Local pages for specific services across Pune-area industrial locations
+- [Guides sitemap](https://brykonchem.in/pseo-sitemap.xml)
