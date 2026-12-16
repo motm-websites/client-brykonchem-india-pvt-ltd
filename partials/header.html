@@ -88,7 +88,7 @@
       flex-shrink: 0;
     }
 
-    #nav-cta a {
+    #nav-cta a.nav-contact {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -105,9 +105,53 @@
       white-space: nowrap;
     }
 
-    #nav-cta a:hover {
+    #nav-cta a.nav-contact:hover {
       background: var(--brand-accent-2, #027cfc);
       transform: translateY(-1px);
+    }
+
+    #nav-cta {
+      gap: 0.25rem;
+    }
+
+    #nav-cta a.nav-quick {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 0.6rem;
+      color: var(--brand-accent, #011f55);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 4px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    #nav-cta a.nav-quick:hover {
+      color: var(--brand-accent-2, #027cfc);
+      background: rgba(2, 124, 252, 0.06);
+    }
+
+    #nav-cta a.nav-wa svg {
+      color: #1a9e52;
+    }
+
+    #nav-cta a.nav-contact {
+      margin-left: 0.4rem;
+    }
+
+    @media (max-width: 1280px) {
+      #nav-cta .nav-quick-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
     }
 
     #nav-hamburger {
@@ -221,7 +265,7 @@
         display: none;
       }
 
-      #nav-cta {
+      #nav-cta a.nav-contact {
         display: none;
       }
 
@@ -251,7 +295,7 @@
   <div id="nav-inner">
     <a id="nav-logo" href="/" aria-label="Brykonchem Pvt Ltd — Home">
       <img
-        src="assets/Brykonchem_Logo_400w.png" width="400" height="54"
+        src="/assets/Brykonchem_Logo_400w.png" width="400" height="54"
         alt="Brykonchem Pvt Ltd"
       >
     </a>
@@ -263,11 +307,20 @@
       <li><a href="/#solutions-overview">Solutions</a></li>
       <li><a href="/#industries-served">Industries</a></li>
       <li><a href="/#why-brykonchem">Why Brykonchem</a></li>
+      <li><a href="/pseo-pages/">Guides</a></li>
       <!-- <li><a href="/#trust-proof">Trusted By</a></li> -->
     </ul>
 
     <div id="nav-cta">
-      <a href="/#contact-cta">Contact Us</a>
+      <a class="nav-quick nav-call" href="tel:+919975245369" aria-label="Call +91 99752 45369">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.27 2 2 0 0 1 3.61 1H6.6a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="nav-quick-label">+91 99752 45369</span>
+      </a>
+      <a class="nav-quick nav-wa" href="https://wa.me/918600137420" target="_blank" rel="noopener" aria-label="WhatsApp us on +91 86001 37420 (opens in a new tab)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        <span class="nav-quick-label">WhatsApp</span>
+      </a>
+      <a class="nav-contact" href="/#contact-cta">Contact Us</a>
     </div>
 
     <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-mobile-panel">
@@ -285,7 +338,10 @@
       <li><a href="/#solutions-overview">Solutions</a></li>
       <li><a href="/#industries-served">Industries</a></li>
       <li><a href="/#why-brykonchem">Why Brykonchem</a></li>
+      <li><a href="/pseo-pages/">Guides</a></li>
       <!-- <li><a href="/#trust-proof">Trusted By</a></li> -->
+      <li><a href="tel:+919975245369">Call +91 99752 45369</a></li>
+      <li><a href="https://wa.me/918600137420" target="_blank" rel="noopener">WhatsApp +91 86001 37420</a></li>
       <li><a href="/#contact-cta">Contact Us</a></li>
     </ul>
   </div>
