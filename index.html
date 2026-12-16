@@ -50,7 +50,7 @@
   gtag('config', 'G-K9FP6YZ4YM');
 </script>
 <!-- OpenAI Pixel -->
-<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Y5D7BkjPDosHaz8LyWWRjm",debug:true});</script>
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Y5D7BkjPDosHaz8LyWWRjm",debug:false});</script>
 
   <style>
     /* ── BRAND TOKENS ───────────────────────────────────────── */
@@ -1811,6 +1811,10 @@ From process hygiene and CIP to membrane care, water treatment and facility hygi
           <div class="contact-form-wrap reveal">
             <h3 style="margin-bottom:24px; color:var(--brand-accent);">Send Us Your Enquiry</h3>
             <form id="contact-form" novalidate>
+              <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                <label for="contact-website">Leave this field empty</label>
+                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
               <div class="form-row">
                 <div class="form-group">
                   <label for="contact-name">Name <span style="color:var(--brand-accent-2);">*</span></label>
@@ -1818,13 +1822,13 @@ From process hygiene and CIP to membrane care, water treatment and facility hygi
                 </div>
                 <div class="form-group">
                   <label for="contact-email">Email <span style="color:var(--brand-accent-2);">*</span></label>
-                  <input type="email" id="contact-email" name="email" placeholder="your@email.com" required autocomplete="email">
+                  <input type="email" id="contact-email" name="email" placeholder="name@company.com" required autocomplete="email">
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
                   <label for="contact-phone">Phone</label>
-                  <input type="tel" id="contact-phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
+                  <input type="tel" id="contact-phone" name="phone" placeholder="Your phone number" autocomplete="tel">
                 </div>
                 <div class="form-group">
                   <label for="contact-company">Company</label>
@@ -1922,12 +1926,25 @@ From process hygiene and CIP to membrane care, water treatment and facility hygi
           return;
         }
         if (errorEl) errorEl.style.display = 'none';
+        // Honeypot: real visitors never see or fill this field. If it has a
+        // value, a bot submitted the form: show the normal success message
+        // and send nothing.
+        var trapEl = document.getElementById('contact-website');
+        if (trapEl && trapEl.value) {
+          if (successEl) successEl.style.display = 'block';
+          form.reset();
+          return;
+        }
         var submitBtn = form.querySelector('button[type="submit"]');
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+        // Give up after 15 seconds so the button never stays on "Sending..."
+        var controller = ('AbortController' in window) ? new AbortController() : null;
+        var timeoutId = controller ? setTimeout(function() { controller.abort(); }, 15000) : null;
         fetch('https://studio.forgegrowth.agency/api/leads', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ projectId: PROJECT_ID, name: name, email: email, phone: phone, company: company, message: message })
+          body: JSON.stringify({ projectId: PROJECT_ID, name: name, email: email, phone: phone, company: company, message: message }),
+          signal: controller ? controller.signal : undefined
         })
         .then(function(res) {
           return res.json().then(function(data) { return { ok: res.ok, data: data }; });
@@ -1936,6 +1953,11 @@ From process hygiene and CIP to membrane care, water treatment and facility hygi
           if (result.ok) {
             // try/catch: a tracking error must never fall through to .catch() and show the error message after a real success
             try { if (window.oaiq) oaiq("measure", "lead_created", { type: "customer_action" }); } catch (_) {}
+            try {
+              window.dataLayer = window.dataLayer || [];
+              if (typeof window.gtag !== 'function') { window.gtag = function() { window.dataLayer.push(arguments); }; }
+              window.gtag('event', 'generate_lead', { form_id: 'contact_enquiry', page_path: location.pathname });
+            } catch (_) {}
             if (successEl) successEl.style.display = 'block';
             form.reset();
           } else {
@@ -1947,6 +1969,7 @@ From process hygiene and CIP to membrane care, water treatment and facility hygi
           if (errorEl) { errorEl.style.display = 'block'; errorEl.textContent = 'Unable to send your message. Please email us at devbratp@brykonchem.com or call +91 99752 45369.'; }
         })
         .finally(function() {
+          if (timeoutId) clearTimeout(timeoutId);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Discuss Your Process Challenge';

@@ -12,7 +12,7 @@ use File::Find;
 my $PIXEL_ID = 'Y5D7BkjPDosHaz8LyWWRjm';
 
 # Exact snippet as supplied by the site owner — do not edit.
-my $snippet = q{<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Y5D7BkjPDosHaz8LyWWRjm",debug:true});</script>};
+my $snippet = q{<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Y5D7BkjPDosHaz8LyWWRjm",debug:false});</script>};
 
 my @files;
 find(

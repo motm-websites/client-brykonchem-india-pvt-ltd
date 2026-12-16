@@ -333,4 +333,31 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    // Click tracking for WhatsApp and phone links on every page (delegated,
+    // so links added later, e.g. in pSEO pages, are tracked too).
+    (function () {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        if (typeof window.gtag !== 'function') {
+          window.gtag = function () { window.dataLayer.push(arguments); };
+        }
+        document.addEventListener('click', function (e) {
+          var el = e.target;
+          while (el && el.nodeType === 1 && el.tagName !== 'A') { el = el.parentNode; }
+          if (!el || el.nodeType !== 1 || !el.getAttribute) return;
+          var href = el.getAttribute('href') || '';
+          var name = '';
+          if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) {
+            name = 'whatsapp_click';
+          } else if (/^tel:/i.test(href)) {
+            name = 'phone_click';
+          }
+          if (name) {
+            try { window.gtag('event', name, { page_path: location.pathname }); } catch (_) {}
+          }
+        }, true);
+      } catch (e) {}
+    })();
+  </script>
 </footer>
