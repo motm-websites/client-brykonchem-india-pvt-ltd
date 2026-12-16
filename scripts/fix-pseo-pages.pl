@@ -69,10 +69,13 @@ my $CONCL_RE = qr{<section class="pseo-section">\s*<h2[^>]*>\s*Conclusion\s*</h2
 # Related guides, products box). Kept in /assets/css/pseo.css between the
 # pc-components markers (rewritten here when it changes).
 my $COMPONENT_CSS = join '',
-  'main nav.pseo-breadcrumb{margin:0 0 1.25rem;font-size:.875rem;line-height:1.5;color:#4a5568}',
-  'main nav.pseo-breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem .5rem}',
-  'main nav.pseo-breadcrumb li{margin:0;padding:0;color:inherit}',
+  'main nav.pseo-breadcrumb{margin:0 0 .75rem;font-size:.875rem;line-height:1.5;color:#4a5568;min-width:0}',
+  'main nav.pseo-breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:nowrap;align-items:baseline;gap:.5rem;white-space:nowrap;overflow:hidden;min-width:0}',
+  'main nav.pseo-breadcrumb li{list-style:none;margin:0;padding:0;color:inherit;flex:none}',
+  'main nav.pseo-breadcrumb li::marker{content:none}',
   'main nav.pseo-breadcrumb li+li::before{content:"\203A";margin-right:.5rem;color:#718096}',
+  'main nav.pseo-breadcrumb li[aria-current]{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}',
+  'main nav.pseo-breadcrumb a{color:#011f55;text-decoration:none}main nav.pseo-breadcrumb a:hover{text-decoration:underline}',
   'main .pc-updated{margin:.25rem 0 0;font-size:.9rem;color:#4a5568}',
   'main .pc-cta-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.75rem;margin-top:1rem}',
   'main .pc-cta-actions a{margin-top:0 !important}',
