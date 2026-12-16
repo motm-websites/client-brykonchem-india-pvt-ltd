@@ -1,5 +1,6 @@
 #!/usr/bin/env perl
-# Regenerates llms.txt: who ProcessClean is, what it does (cleaning only),
+# Regenerates llms.txt: who ProcessClean is, what it supplies (as listed on
+# brykonchem.com),
 # contact details and a "Guides" list of every real pSEO page (forwarding
 # pages are skipped), so the file stays current as pages are published.
 # Run from the repo root:  perl scripts/build-llms.pl
@@ -29,21 +30,21 @@ for my $slug (real_slugs()) {
 my $out = <<"TXT";
 # ProcessClean by Brykonchem
 
-> ProcessClean is a brand of Brykonchem India Pvt. Ltd., a manufacturer of process cleaning and hygiene chemicals in Mulshi, Pune, India. It supplies cleaning chemistry and application support to food, dairy, beverage, brewery, industrial, hospitality and facility customers, starting from the application rather than the chemical.
+> ProcessClean is a brand of Brykonchem India Pvt. Ltd., a manufacturer of process cleaning, hygiene and water treatment chemicals in Mulshi, Pune, India. It supplies CIP and membrane cleaning chemicals, RO care, boiler, cooling water and effluent treatment chemicals, and hygiene and housekeeping products to food, dairy, beverage, brewery, industrial, hospitality and facility customers, starting from the application rather than the chemical.
 
 ## What ProcessClean supplies
 
-- CIP chemicals: alkaline cleaners, acid cleaners and descalers, passivation chemicals and CIP sanitisers
-- Membrane cleaning chemicals for RO, UF and NF systems
-- Boiler and cooling tower descaling and cleaning chemicals for planned cleans
-- Bottle washer chemicals for beverage packaging lines
-- Food, dairy, beverage and brewery plant cleaning, including foam and open-plant cleaning
-- Sanitisers, disinfectants and hand hygiene products
-- Floor, conveyor, surface and heavy-duty cleaners
-- Hotel housekeeping, canteen and facility cleaning products
-- Custom cleaning formulations
+Product ranges as listed on https://brykonchem.com/:
 
-ProcessClean does not supply ongoing water-treatment dosing chemicals (boiler internal treatment, oxygen scavengers, scale or corrosion inhibitors, cooling water biocides, RO antiscalants), effluent or ETP chemicals, or conveyor lubricants.
+- CIP chemicals (ABLUTE™): alkaline cleaners, acid cleaning and descaling for food, dairy and beverage equipment (milkstone, beerstone, mineral scale), foam and open-plant cleaners, heavy-duty and multipurpose cleaners, process sanitisers, cleaning performance enhancers and hand hygiene (https://brykonchem.com/cip-chemicals/)
+- Membrane cleaning (MemSafe™): alkaline, acid and enzymatic membrane cleaners and membrane preservation for RO, UF and NF (https://brykonchem.com/membrane-performance-solutions/)
+- RO membrane treatment and care (MEMSAFE™): antiscalant, high-silica scale control, RO cleaners, dechlorination, biocide and preservative (https://brykonchem.com/ro-membrane-treatment-care-solutions/)
+- Boiler water treatment (BRYKON™): oxygen scavenger, internal treatment for scale and deposit control, alkalinity and pH, amine condensate treatment (https://brykonchem.com/boiler-water-treatment-solutions/)
+- Cooling water treatment (BRYKON™): corrosion control, scale and deposit control, microbiological control, biodispersant (https://brykonchem.com/cooling-water-performance-solutions/)
+- Effluent and wastewater treatment (BRYKON™): organic coagulant, anionic and cationic flocculants (https://brykonchem.com/effluent-wastewater-treatment-solutions/)
+- Hygiene and housekeeping (BRYKLEEN™, PRISTINEPRO™ range): bathroom, toilet, glass, carpet, dishwash and car-care cleaners (https://brykonchem.com/hygiene-sanitation-solutions/)
+- Conveyor lubrication (DRYSLIDE™ 240) (https://brykonchem.com/cip-chemicals/hygiene-process-support/)
+- Custom formulations
 
 ## Company
 
@@ -61,14 +62,16 @@ ProcessClean does not supply ongoing water-treatment dosing chemicals (boiler in
 
 ## Main pages
 
-- [Home]($SITE/): Process cleaning and hygiene chemicals from ProcessClean by Brykonchem
+- [Home]($SITE/): Process cleaning, hygiene and water treatment chemicals from ProcessClean by Brykonchem
 - [CIP solutions]($SITE/#solution-cip)
-- [Membrane cleaning (RO, UF, NF)]($SITE/#solution-membrane)
-- [Boiler and cooling tower descaling]($SITE/#solution-descaling)
+- [Membrane cleaning and RO care (RO, UF, NF)]($SITE/#solution-membrane)
+- [Cooling water treatment]($SITE/#solution-cooling-water)
+- [Boiler water treatment]($SITE/#solution-boiler)
+- [Effluent and wastewater treatment]($SITE/#solution-effluent)
 - [Hygiene and sanitation]($SITE/#solution-hygiene-sanitation)
 - [Facility, hotel and canteen cleaning]($SITE/#solution-facility)
 - [Custom formulations]($SITE/#solution-custom)
-- [Process cleaning guides]($HUB_URL): All guides on one page
+- [Guides]($HUB_URL): All process cleaning, hygiene and water treatment guides on one page
 
 ## Guides
 

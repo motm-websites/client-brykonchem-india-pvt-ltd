@@ -10,7 +10,7 @@ use strict;
 use warnings;
 use utf8;
 use Exporter 'import';
-our @EXPORT_OK = qw(%GROUP %PRODUCT @BRANDS products_for);
+our @EXPORT_OK = qw(%GROUP %PRODUCT @BRANDS products_for topic_products);
 
 my $C = 'https://brykonchem.com/cip-chemicals';
 # group => [label shown in the box (brand word first), brykonchem.com page]
@@ -198,7 +198,15 @@ sub products_for {
   my ($slug) = @_;
   return () if $NONE{$slug};
   return @{ $PAGE{$slug} } if $PAGE{$slug};
-  (my $w = $slug) =~ s/-/ /g;
+  return topic_products($slug);
+}
+
+# Products of the first product family whose topic words appear in a text
+# (slug, title or H1). Empty list = the text matches no product family.
+sub topic_products {
+  my ($w) = @_;
+  $w = lc($w // '');
+  $w =~ s/-/ /g;
   for (@TOPIC) { return @{ $_->[1] } if $w =~ $_->[0] }
   return ();
 }

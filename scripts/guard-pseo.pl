@@ -7,10 +7,12 @@
 #     tool re-published it. A page carrying the <!-- pseo-forward --> marker but
 #     missing from forwards.json is added to it.
 #  2. New pages. A page not yet in pseo-pages/registry.json is checked:
-#     - out of scope (water-treatment dosing, effluent, lubricants...) =>
-#       forwarded to the hub;
+#     - out of scope (a topic in ProcessClean.pm @OUT_OF_SCOPE, empty by
+#       default) => forwarded to the hub;
 #     - same primary keyword as an existing guide => forwarded to that guide;
-#     - otherwise accepted and recorded in the registry.
+#     - otherwise accepted and recorded in the registry. A WARN is logged when
+#       its topic matches none of the product families in Products.pm, so
+#       someone can check it before it gets a products box.
 #  3. Re-published guides keep their dateModified: if the page lost it (or it
 #     went backwards), the registry's date is put back. Brand suffix, CTA,
 #     WhatsApp/call buttons and the Related block are restored by
@@ -28,6 +30,7 @@ use ProcessClean qw(
   save_forwards load_index save_index page_info primary_keyword
   out_of_scope_topic forward_page is_forward ymd strip_tags decode_entities
 );
+use Products qw(topic_products);
 
 my $REGISTRY = "$PSEO_DIR/registry.json";
 my @log;
@@ -121,6 +124,8 @@ for my $slug (grep { !exists $reg->{$_} } @real) {
   $reg->{$slug} = { keyword => $kw, dateModified => ymd($i->{dateModified} || $i->{datePublished}) };
   $kw_owner{$kw} //= $slug;
   note("ACCEPT new guide $slug (keyword '$kw')");
+  note("WARN $slug: topic matches no product family (no products box; check the page)")
+    unless topic_products(join ' ', $slug, $i->{title}, $i->{h1});
 }
 
 # 3. Re-published guides

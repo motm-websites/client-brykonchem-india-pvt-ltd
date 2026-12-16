@@ -166,16 +166,17 @@ sub primary_keyword {
   return join ' ', @w;
 }
 
-# True when a page is about a topic the business does not sell (title or H1).
+# Topics the business does not sell: a new page whose title or H1 matches one
+# is forwarded to the guides hub. Empty, because the water-treatment, effluent
+# and conveyor ranges (BRYKON, MEMSAFE, DRYSLIDE) are listed on brykonchem.com.
+# Add a qr// here only for a topic confirmed as not supplied.
+our @OUT_OF_SCOPE = ();
+
+# The out-of-scope topic a page is about, or ''.
 sub out_of_scope_topic {
   my ($text) = @_;
   $text = lc decode_entities($text // '');
-  for my $re (
-    qr/\beffluent\b/, qr/\betp\b/, qr/coagulant/, qr/flocculant/, qr/antiscalant/,
-    qr/\bbiocides?\b/, qr/biodispersant/, qr/oxygen scavenger/, qr/ph booster/,
-    qr/scale inhibitor/, qr/corrosion inhibitor/, qr/lubricant/,
-    qr/water treatment chemicals?/, qr/wastewater/,
-  ) {
+  for my $re (@OUT_OF_SCOPE) {
     return $& if $text =~ $re;
   }
   return '';

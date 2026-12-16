@@ -52,8 +52,8 @@ for my $slug (@slugs) {
 die "No guides found\n" unless @g;
 
 # ---- hub page
-my $hub_title = "Process Cleaning & Hygiene Guides | $BRAND";
-my $hub_desc  = 'Practical guides on CIP, membrane cleaning, descaling, sanitation and facility cleaning chemicals for food, dairy, beverage and industrial plants.';
+my $hub_title = "Cleaning, Hygiene & Water Treatment Guides | $BRAND";
+my $hub_desc  = 'Guides on CIP, membrane cleaning, boiler, cooling and effluent water treatment, sanitation and facility cleaning chemicals for industrial plants.';
 my $hub_date  = (sort { $b cmp $a } map { $_->{updated} } @g)[0];
 
 my $json = JSON::PP->new->canonical->ascii;
@@ -76,7 +76,7 @@ my $crumbs = $json->encode({
 my $page = $json->encode({
   '@context' => 'https://schema.org',
   '@type'    => 'CollectionPage',
-  name       => 'Process Cleaning & Hygiene Guides',
+  name       => 'Cleaning, Hygiene & Water Treatment Guides',
   url        => $HUB_URL,
   description => $hub_desc,
   dateModified => $hub_date,
@@ -95,7 +95,7 @@ for my $x (@g) {
           . qq{      </li>\n};
 }
 my $count = scalar @g;
-my $wa = "https://wa.me/$WA_NUM?text=" . url_encode("Hi, I'm enquiring about your process cleaning guides");
+my $wa = "https://wa.me/$WA_NUM?text=" . url_encode("Hi, I'm enquiring about your process cleaning and water treatment guides");
 my $ga = ga_snippet();
 my $px = pixel_snippet();
 my $ht = html_escape($hub_title);
@@ -162,11 +162,11 @@ body{margin:0;font-family:var(--font-body);color:var(--text-primary);background:
 <body>
 <main class="hub" id="main">
   <nav class="hub-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Guides</li></ol></nav>
-  <h1>Process cleaning &amp; hygiene guides</h1>
-  <p class="hub-intro">Practical guides from the $BRAND_LONG team on CIP, membrane cleaning, boiler and cooling tower descaling, sanitation and facility cleaning. Each guide is written for plant, process and facility teams choosing or improving a cleaning programme.</p>
+  <h1>Process cleaning, hygiene &amp; water treatment guides</h1>
+  <p class="hub-intro">Practical guides from the $BRAND_LONG team on CIP and membrane cleaning, boiler, cooling tower and effluent water treatment, sanitation and facility cleaning. Each guide is written for plant, process and facility teams choosing or improving a cleaning or water treatment programme.</p>
   <div class="hub-search" role="search">
     <label for="hub-q">Search guides</label>
-    <input id="hub-q" type="search" placeholder="Try CIP, RO, dairy, hotel, Pune" autocomplete="off" />
+    <input id="hub-q" type="search" placeholder="Try CIP, boiler, RO, effluent, Pune" autocomplete="off" />
     <span class="hub-count" id="hub-count" aria-live="polite">$count guides</span>
   </div>
   <ul class="hub-grid" id="hub-grid">
