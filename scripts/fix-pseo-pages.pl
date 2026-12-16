@@ -424,15 +424,19 @@ sub related_map {
     $in{$_}++ for map { @$_ } values %pick;
     my ($low) = sort { $in{$a} <=> $in{$b} || $a cmp $b } grep { $in{$_} < 3 } @slugs;
     last unless $low;
-    my @hosts;
+    my (@hosts, %slot);
     for my $hst (@slugs) {
       next if $hst eq $low || grep { $_ eq $low } @{ $pick{$hst} };
-      next unless $in{ $pick{$hst}[-1] } > 3;
+      # weakest pick in this block that still has more than 3 inbound links
+      my ($i) = sort { $score{$hst}{ $pick{$hst}[$a] } <=> $score{$hst}{ $pick{$hst}[$b] } || $b <=> $a }
+                grep { $in{ $pick{$hst}[$_] } > 3 } 0 .. $#{ $pick{$hst} };
+      next unless defined $i;
+      $slot{$hst} = $i;
       push @hosts, $hst;
     }
     @hosts = sort { $score{$b}{$low} <=> $score{$a}{$low} || $a cmp $b } @hosts;
     my $host = $hosts[0] or last;
-    $pick{$host}[-1] = $low;
+    $pick{$host}[ $slot{$host} ] = $low;
     my $hs = $score{$host};
     @{ $pick{$host} } = sort { $hs->{$b} <=> $hs->{$a} || $a cmp $b } @{ $pick{$host} };
   }

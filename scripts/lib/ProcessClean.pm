@@ -235,8 +235,8 @@ sub ga_snippet {
 }
 sub pixel_snippet {
   return '<!-- OpenAI Pixel -->' . "\n"
-    . q{<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"}
-    . $PIXEL_ID . q{",debug:false});</script>};
+    . q~<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"~
+    . $PIXEL_ID . q~",debug:false});</script>~;
 }
 
 # Minimal page that forwards a retired duplicate to the page that now owns its

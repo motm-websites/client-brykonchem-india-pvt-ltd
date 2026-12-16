@@ -450,6 +450,13 @@
     .solution-detail__actions { margin-top: 32px; }
     .related-guides a { color: var(--brand-accent-2); text-decoration: underline; text-underline-offset: 2px; }
     .related-guides a:hover { color: var(--brand-accent); }
+    .home-guides-grid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .home-guide a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px; background: var(--panel); border: 1px solid var(--brand-accent-border); border-radius: var(--radius); text-decoration: none; color: var(--text-primary); transition: box-shadow var(--transition), border-color var(--transition); }
+    .home-guide a:hover, .home-guide a:focus-visible { box-shadow: var(--shadow-md); border-color: var(--brand-accent-2); }
+    .home-guide__title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--brand-accent); line-height: 1.35; }
+    .home-guide__desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.55; }
+    .home-guides-all { margin-top: 24px; }
+    .home-guides-all a { color: var(--brand-accent-2); font-weight: 600; }
 
     /* ── INDUSTRIES GRID ────────────────────────────────────── */
     .industries-grid {
@@ -1443,7 +1450,7 @@ From CIP and membrane cleaning to descaling, sanitation and facility hygiene, ou
               <p>Membrane systems, including reverse osmosis, ultrafiltration and nanofiltration installations, are sensitive to the composition of the water and process streams passing through them. Fouling is not a question of whether it will occur, but of how rapidly and what form it takes. Biological fouling, colloidal deposits, mineral scaling and organic fouling all degrade membrane performance through different mechanisms, and each requires a different chemical response.</p>
               <p>The operational signs are consistent regardless of foulant type: permeate flow declines, differential pressure rises, product quality becomes harder to maintain and energy consumption increases. Left unaddressed, membrane integrity deteriorates and replacement intervals shorten.</p>
               <p>ProcessClean applies a diagnostic approach to membrane fouling. We examine the feed characteristics, the fouling pattern, the operating history and the cleaning protocol in use. From this, we recommend a membrane cleaning programme matched to the specific foulant and kept within the membrane manufacturer's pH and temperature limits.</p>
-              <p class="related-guides">Related guide: <a href="/pseo-pages/dairy-membrane-cleaning-chemicals-for-nf-and-uf-plants-in-pune.html">Dairy membrane cleaning chemicals for NF and UF plants</a></p>
+              <p class="related-guides">Related guides: <a href="/pseo-pages/dairy-membrane-cleaning-chemicals-for-nf-and-uf-plants-in-pune.html">Dairy membrane cleaning chemicals for NF and UF plants</a> · <a href="/pseo-pages/ro-membrane-cleaning-chemicals.html">Choosing RO membrane cleaning chemicals by foulant</a></p>
             </div>
             <div class="solution-detail__actions">
               <a href="#contact-cta" class="btn btn--primary">Discuss Your Membrane Challenge</a>
@@ -1471,6 +1478,7 @@ From CIP and membrane cleaning to descaling, sanitation and facility hygiene, ou
               <p>Boilers, cooling towers and heat exchangers all collect deposits over time. Hardness scale, mixed mineral deposits and fouling on fills, tubes and plates act as an insulating layer: heat transfer falls, energy use rises and flow paths narrow. Once deposits are present, the practical fix is to remove them.</p>
               <p>Descaling works best as planned maintenance. The deposit is inspected first, the cleaning chemistry is checked against every metal and seal in the circuit, the clean is run under controlled concentration, temperature and contact time, and the system is then neutralised, flushed and inspected before it returns to service.</p>
               <p>ProcessClean supplies the descaling and cleaning chemicals for these planned cleans, with guidance on the procedure and safe handling. We do not run ongoing water-treatment dosing programmes; day-to-day boiler and cooling water conditioning stays with your water-treatment provider.</p>
+              <p class="related-guides">Related guides: <a href="/pseo-pages/boiler-descaling-procedure.html">Boiler descaling procedure, step by step</a> · <a href="/pseo-pages/boiler-descaling-chemical-supplier-pune.html">Boiler descaling chemical supplier in Pune</a> · <a href="/pseo-pages/cooling-tower-water-treatment.html">Cooling tower cleaning and descaling</a></p>
             </div>
             <div class="solution-detail__actions">
               <a href="#contact-cta" class="btn btn--primary">Discuss a Descaling Job</a>
@@ -1520,6 +1528,7 @@ From CIP and membrane cleaning to descaling, sanitation and facility hygiene, ou
               <p>Hotels, offices, canteens, institutions and retail spaces clean washrooms, glass, carpets, floors, kitchens and utensils every day. Each surface and soil needs its own product, and housekeeping teams need results they can repeat shift after shift.</p>
               <p>Brykonchem's institutional range covers bathroom and toilet cleaners, glass cleaner, carpet shampoo, dishwash cleaner for professional kitchens and general-purpose surface cleaners. Product choice follows the surface, the soil, the cleaning method and how often the area is cleaned.</p>
               <p>For food-service kitchens and canteens, we also cover degreasing and sanitising steps, so cleaning chemistry and hygiene routines work together across the whole site.</p>
+              <p class="related-guides">Related guides: <a href="/pseo-pages/how-to-choose-the-right-cleaning-chemicals-for-your-business.html">Cleaning chemicals for offices, hospitals and malls</a> · <a href="/pseo-pages/canteen-cleaning-chemicals-in-kharadi-it-park-canteens.html">Canteen cleaning chemicals for Pune IT parks</a> · <a href="/pseo-pages/hotel-cleaning-chemicals-supplier-what-buyers-should-check.html">What hotel buyers should check</a></p>
             </div>
             <div class="solution-detail__actions">
               <a href="#contact-cta" class="btn btn--primary">Discuss Your Facility Cleaning</a>
@@ -1704,6 +1713,29 @@ From CIP and membrane cleaning to descaling, sanitation and facility hygiene, ou
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GUIDES ─────────────────────────────────────────────── -->
+    <section class="section section--alt section-anchor" id="guides" aria-labelledby="guides-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Guides</span>
+          <div class="accent-bar"></div>
+          <h2 id="guides-heading">Process cleaning guides</h2>
+          <p>Practical guides on CIP, membrane cleaning, descaling, sanitation and facility cleaning, written for plant and facility teams.</p>
+          <ul class="home-guides-grid">
+            <li class="home-guide"><a href="/pseo-pages/cleaning-chemical-manufacturers-in-pune.html"><span class="home-guide__title">Process Cleaning Chemical Manufacturer in Pune</span><span class="home-guide__desc">Process cleaning and hygiene chemicals made in Mulshi, Pune for food, dairy, beverage and industrial plants. Call or WhatsApp our technical team.</span></a></li>
+            <li class="home-guide"><a href="/pseo-pages/dairy-cip-chemicals-supplier-in-pune-pune-plant-buyer-guide.html"><span class="home-guide__title">Dairy CIP Chemicals Supplier in Pune: Buyer Guide</span><span class="home-guide__desc">What Pune dairy plants should check before choosing a CIP chemicals supplier: soils, equipment, cost per clean and support. Request a CIP review.</span></a></li>
+            <li class="home-guide"><a href="/pseo-pages/food-plant-cleaning-chemicals-supplier-in-pune.html"><span class="home-guide__title">Food Plant Cleaning Chemicals Supplier in Pune</span><span class="home-guide__desc">Food plant cleaning chemicals made in Pune for CIP, equipment, floors and degreasing, matched to your soils. Send your requirement to our team.</span></a></li>
+            <li class="home-guide"><a href="/pseo-pages/ro-membrane-cleaning-chemicals-supplier-in-pune.html"><span class="home-guide__title">RO Membrane Cleaning Chemicals Supplier in Pune</span><span class="home-guide__desc">RO membrane cleaning chemicals made in Pune: acid, alkaline and specialty cleaners matched to your foulant and membrane. Request a cleaning review.</span></a></li>
+            <li class="home-guide"><a href="/pseo-pages/boiler-descaling-chemical-supplier-pune.html"><span class="home-guide__title">Boiler Descaling Chemical Supplier in Pune</span><span class="home-guide__desc">Boiler descaling chemicals made in Pune for removing hardness scale from industrial boilers, with procedure and safety support. Send us your details.</span></a></li>
+            <li class="home-guide"><a href="/pseo-pages/hotel-housekeeping-chemicals-supplier-in-pune.html"><span class="home-guide__title">Hotel Housekeeping Chemicals Supplier in Pune</span><span class="home-guide__desc">Hotel housekeeping chemicals made in Pune: bathroom, toilet, glass, carpet, floor and dishwash cleaners for hotels. Send us your property needs.</span></a></li>
+            <li class="home-guide"><a href="/pseo-pages/beverage-cip-chemicals-supplier-in-ranjangaon.html"><span class="home-guide__title">Beverage CIP Chemicals Supplier in Ranjangaon</span><span class="home-guide__desc">Beverage CIP chemicals for Ranjangaon MIDC plants: alkaline, acid and sanitising steps matched to your lines. Get technical support and a quote.</span></a></li>
+            <li class="home-guide"><a href="/pseo-pages/alkaline-cleaning-in-dairy-plants-for-fat-and-protein-residues.html"><span class="home-guide__title">Alkaline Cleaning in Dairy Plants for Fat and Protein Residues</span><span class="home-guide__desc">Remove fat and protein residue from dairy lines with the right alkaline CIP strength, temperature and contact time. Get a CIP programme review today.</span></a></li>
+          </ul>
+          <p class="home-guides-all"><a href="/pseo-pages/">See all process cleaning guides &rarr;</a></p>
         </div>
       </div>
     </section>
