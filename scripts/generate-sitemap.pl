@@ -4,21 +4,43 @@
 # PSEO tool publishes later), so neither needs a manual edit. PSEO URLs are
 # never listed in sitemap.xml. Each page's own <link rel="canonical"> is used as
 # its URL. Pages are skipped when they are broken (no <html>/<head>/<title>),
-# marked noindex, meta-refresh redirects, or canonicalise to a different URL
-# (duplicates). URLs are de-duplicated. lastmod is the later of the page's JSON-LD
-# datePublished/dateModified, else its last git commit
-# date. Each file is only rewritten when its content actually changes.
+# marked noindex, meta-refresh redirects, forwarding pages (listed in
+# pseo-pages/forwards.json or carrying the <!-- pseo-forward --> marker), or
+# canonicalise to a different URL (duplicates). URLs are de-duplicated.
+# lastmod is the page's JSON-LD dateModified, else its datePublished
+# (YYYY-MM-DD). Git dates are never used, so bulk commits (analytics, template
+# fixes) do not move it; a page with neither date gets no lastmod.
+# Each file is only rewritten when its content actually changes.
+#
+# When writing into the repo (no out-dir), it first rebuilds the guides hub
+# (scripts/build-guides-hub.pl), so the hub is listed with its current date,
+# and afterwards regenerates llms.txt (scripts/build-llms.pl).
 # Run from the repo root:  perl scripts/generate-sitemap.pl [out-dir]
 # out-dir (default: repo root) writes the files elsewhere, e.g. for previews.
 use strict;
 use warnings;
 use File::Find;
+use FindBin;
 
 my $SITE     = 'https://brykonchem.in';
 my $PSEO_DIR = 'pseo-pages';
 my $OUT_DIR  = @ARGV ? $ARGV[0] : '.';
 my $OUT      = "$OUT_DIR/sitemap.xml";       # main website pages only
 my $PSEO_OUT = "$OUT_DIR/pseo-sitemap.xml";  # PSEO pages only
+my $IN_REPO  = !@ARGV;
+
+if ($IN_REPO) {
+  system($^X, "$FindBin::Bin/build-guides-hub.pl") == 0
+    or die "build-guides-hub.pl failed\n";
+}
+
+# Forwarding pages (slug => KEEP slug) are never listed.
+my %FORWARD;
+if (open my $fj, '<:raw', "$PSEO_DIR/forwards.json") {
+  my $j = do { local $/; <$fj> };
+  close $fj;
+  $FORWARD{$1} = 1 while $j =~ /"([a-z0-9-]+)"\s*:/g;
+}
 
 # Homepage first, then PSEO pages in a stable order.
 my @files = ('index.html');
@@ -37,6 +59,15 @@ for my $file (@files) {
   open my $in, '<:raw', $file or die "Cannot read $file: $!";
   my $html = do { local $/; <$in> };
   close $in;
+
+  if ($file =~ m{(?:^|/)\Q$PSEO_DIR\E/([^/]+)\.html?$}i && $FORWARD{$1}) {
+    warn "SKIP (forward): $file\n";
+    next;
+  }
+  if ($html =~ /<!-- pseo-forward -->/) {
+    warn "SKIP (forward marker): $file\n";
+    next;
+  }
 
   my ($head) = $html =~ m{<head\b[^>]*>(.*?)</head\s*>}is;
   unless (defined $head && $html =~ /<html\b/i && $head =~ m{<title\b[^>]*>\s*\S}i) {
@@ -59,7 +90,9 @@ for my $file (@files) {
 
   # The URL this file is actually served at.
   (my $rel = $file) =~ s{^\./}{};
-  my $self_url = $rel eq 'index.html' ? "$SITE/" : "$SITE/" . url_path($rel);
+  # A folder's index.html is served at the folder URL (e.g. /pseo-pages/).
+  (my $served = $rel) =~ s{(^|/)index\.html?$}{$1}i;
+  my $self_url = "$SITE/" . url_path($served);
 
   # Prefer the page's own canonical URL when it points at this site.
   my $url = $self_url;
@@ -84,22 +117,26 @@ for my $file (@files) {
   }
   next if $seen{lc $url}++;
 
-  push @entries, { loc => $url, lastmod => schema_lastmod($html) || lastmod($rel) };
+  push @entries, { loc => $url, lastmod => schema_lastmod($html) };
 }
 
-# PSEO pages carry their real dates in Article JSON-LD. Git dates get bumped by
-# bulk commits (GA injection, fixes), so prefer the later of datePublished /
-# dateModified from the schema; fall back to git only when neither exists.
+# lastmod comes from the page's own JSON-LD only: dateModified, else
+# datePublished. Never the git date.
 sub schema_lastmod {
   my ($html) = @_;
-  my ($pub) = $html =~ /"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/;
   my ($mod) = $html =~ /"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/;
-  return (sort grep { defined } $pub, $mod)[-1];
+  my ($pub) = $html =~ /"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/;
+  return $mod // $pub // '';
 }
 
 my $is_pseo = sub { $_[0]{loc} =~ m{^\Q$SITE/$PSEO_DIR/\E}i };
 write_sitemap($OUT,      grep { !$is_pseo->($_) } @entries);
 write_sitemap($PSEO_OUT, grep {  $is_pseo->($_) } @entries);
+
+if ($IN_REPO) {
+  system($^X, "$FindBin::Bin/build-llms.pl") == 0
+    or die "build-llms.pl failed\n";
+}
 
 sub write_sitemap {
   my ($file, @urls) = @_;
@@ -135,18 +172,6 @@ sub url_path {
   $path =~ s{\\}{/}g;
   $path =~ s{([^A-Za-z0-9\-._~/])}{sprintf '%%%02X', ord $1}ge;
   return $path;
-}
-
-# Date (YYYY-MM-DD) of the last commit touching the file; falls back to the
-# file's modification time for uncommitted pages.
-sub lastmod {
-  my ($file) = @_;
-  my $date = `git log -1 --format=%cs -- "$file" 2>/dev/null` // '';
-  chomp $date;
-  return $date if $date =~ /^\d{4}-\d{2}-\d{2}$/;
-  my $mtime = (stat $file)[9] or return '';
-  my @t = gmtime $mtime;
-  return sprintf '%04d-%02d-%02d', $t[5] + 1900, $t[4] + 1, $t[3];
 }
 
 sub xml_escape {

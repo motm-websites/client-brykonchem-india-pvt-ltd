@@ -1,0 +1,82 @@
+# One ordered pipeline for everything that must happen after a push to main,
+# including pages the pSEO publishing tool commits directly:
+#
+#   1. scripts/guard-pseo.pl        forwards stay forwards; new duplicate or
+#                                   out-of-scope pages are forwarded; lost
+#                                   dateModified is restored
+#   2. scripts/fix-pseo-pages.pl    brand, CTA, WhatsApp/call, breadcrumbs,
+#                                   related guides, schema, performance
+#   3. scripts/generate-sitemap.pl  guides hub (build-guides-hub.pl),
+#                                   sitemaps (schema dates only) and llms.txt
+#   4. scripts/inject-ga.pl and scripts/inject-oai-pixel.pl
+#
+# Everything lands in ONE normal commit per run (no backdating; dateModified is
+# never touched by analytics). The commit carries [skip ci], and pushes made
+# with GITHUB_TOKEN do not start workflows anyway, so the pipeline cannot loop.
+# The server (Caddy) auto-deploys main, so the commit goes live the same way.
+# A daily run catches anything a skipped push missed.
+name: Site Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.htm'
+      - 'pseo-pages/**'
+      - 'partials/**'
+      - 'scripts/**'
+      - '.github/workflows/site-pipeline.yml'
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Serialise runs so bursts of pSEO publishes don't race each other.
+concurrency:
+  group: site-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Guard, fix, hub, sitemaps, llms.txt, analytics - then push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          run_all() {
+            perl scripts/guard-pseo.pl &&
+            perl scripts/fix-pseo-pages.pl &&
+            perl scripts/generate-sitemap.pl &&
+            perl scripts/inject-ga.pl &&
+            perl scripts/inject-oai-pixel.pl
+          }
+          # main may move while this runs (another publish). Instead of
+          # rebasing, start again from the latest main and re-run everything,
+          # so there is never a merge conflict to resolve.
+          for attempt in 1 2 3 4 5; do
+            run_all || { echo "::error::A site script failed."; exit 1; }
+            if [ -z "$(git status --porcelain)" ]; then
+              echo "Site is already up to date."
+              exit 0
+            fi
+            git add -A
+            git commit -q -m "chore(site): guard pSEO, apply fixes, update hub, sitemaps, llms.txt and analytics [skip ci]"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying from latest origin/main..."
+            sleep $((attempt * 5))
+            git fetch origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::Could not push after 5 attempts."
+          exit 1
