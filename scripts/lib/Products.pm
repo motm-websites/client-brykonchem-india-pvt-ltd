@@ -99,9 +99,35 @@ our @BRANDS = qw(ABLUTE MemSafe MEMSAFE BRYKON BRYKLEEN PRISTINEPRO DRYSLIDE);
 # (bottle washer, passivation) or the page is informational with no offer.
 my %NONE = map { $_ => 1 } qw(
   bottle-washer-chemicals-supplier-pune cip-passivation-chemicals-for-food-plants boiler-descaling-procedure
+  top-10-cleaning-chemical-manufacturers-in-pune choosing-the-right-cleaning-chemicals-for-your-food-processing-facility
 );
 
 my %PAGE = (
+  # Rewritten former forwarding pages (Dec 2026)
+  'cleaning-chemical-distributor-in-pune' => ['ALL CLEAR', 'SUPER CIP', 'ABLUTE HP 100'],
+  'cleaning-chemicals-distributor-in-pune' => ['BRYKLEEN BathClean', 'BRYKLEEN Toilet Pro', 'BRYKLEEN Clear View', 'ALL CLEAR', 'ABLUTE HAND CLEAN'],
+  'specialty-and-treatment-chemical-manufacturers-in-india' => ['ABLUTE 1001', 'MemSafe 10', 'MEMSAFE 1191', 'BRYKON 2241', 'BRYKON 1205', 'BRYKON 1100'],
+  'cleaning-chemicals-supplier-in-mumbai' => ['SUPER CIP', 'ACID CIP 100', 'HPC CIP 6600', 'ABLUTE BC-CIP'],
+  'cooling-tower-water-treatment-chemicals' => ['BRYKON 1205', 'BRYKON 1293', 'BRYKON 1248'],
+  'cooling-water-treatment-for-industrial-cooling-towers' => ['BRYKON 1293', 'BRYKON 1205', 'BRYKON 1248'],
+  'boiler-water-treatment-chemicals-manufacturers-in-pune' => ['BRYKON 1148', 'BRYKON 2241', 'BRYKON 1184'],
+  'ro-membrane-cleaning-chemicals-manufacturers-in-pune' => ['MEMSAFE 1177', 'MEMSAFE 10', 'MEMSAFE 1111'],
+  'ro-membrane-cleaning-chemicals-for-industrial-systems-in-pune' => ['MEMSAFE 10', 'MEMSAFE 1177', 'MEMSAFE 1191'],
+  'membrane-cleaning-for-dairy-industry' => ['MemSafe 07', 'MemSafe 10', 'MemSafe 01'],
+  'alkaline-cleaning-in-dairy' => ['ABLUTE 1001', 'SUPER CIP', 'ABLUTE HP 100'],
+  'cip-chemicals-for-dairy-plants-in-pune' => ['SUPER CIP', 'ACID CIP 100', 'ABLUTE BC-CIP'],
+  'bulk-dairy-cleaning-chemicals-manufacturer-in-india' => ['ABLUTE 1001', 'ACID CIP 100', 'ABLUTE 1200'],
+  'food-plant-cleaning-chemicals-in-pune' => ['GRILL CLEAN', 'SOIL CLEAN', 'HPC CIP 6600', 'ALL CLEAR'],
+  'bulk-food-factory-cleaning-chemicals-in-pune' => ['HPC CIP 6600', 'ABLUTE BC-CIP', 'ABLUTE PureShield', 'ABLUTE HAND CLEAN'],
+  'bulk-hotel-cleaning-chemicals-in-pune' => ['BRYKLEEN DW-100', 'GRILL CLEAN', 'ALL CLEAR', 'ABLUTE HAND CLEAN'],
+  'hospitality-cleaning-chemicals-dealer-in-pune' => ['BRYKLEEN DW-100', 'GRILL CLEAN', 'ABLUTE PureShield', 'ABLUTE HAND CLEAN'],
+  'how-to-clean-a-food-conveyor-belt-step-by-step-procedure' => ['HPC CIP 6600', 'ALL CLEAR PLUS', 'ABLUTE BC-CIP'],
+  'bulk-canteen-cleaning-chemicals-in-hinjewadi' => ['BRYKLEEN DW-100', 'SOIL CLEAN', 'ALL CLEAR PLUS', 'ABLUTE HAND CLEAN PLUS'],
+  'industrial-etp-chemicals-supplier-in-pune' => ['BRYKON 1916', 'BRYKON 1100'],
+  'industrial-water-treatment-chemicals-supplier-in-pune' => ['BRYKON 2241', 'BRYKON 1205', 'MEMSAFE 1191', 'BRYKON 1100'],
+  'boiler-descaling-chemical-supplier-pune' => ['BRYKON 2241', 'BRYKON 1184'],
+  'oxidizing-vs-non-oxidizing-biocides-for-cooling-water' => ['BRYKON 1193', 'BRYKON 1135', 'BRYKON 1248'],
+  'ro-membrane-cleaning-chemicals-for-food-and-beverage-plants' => ['MEMSAFE 1191', 'MEMSAFE 1177', 'MEMSAFE 10', 'MEMSAFE 1108'],
   'alkaline-cleaning-in-dairy-plants-for-fat-and-protein-residues' => ['ABLUTE 1001', 'SUPER CIP', 'ABLUTE HP 100'],
   'alkaline-vs-acid-cip-phase-in-dairy-plants' => ['ABLUTE 1001', 'SUPER CIP', 'ACID CIP 100', 'ACID V'],
   'alkalinity-in-dairy-cleaning-why-it-matters-and-how-to-control-it' => ['SUPER CIP', 'PRIMAX', 'ABLUTE HP 100'],
