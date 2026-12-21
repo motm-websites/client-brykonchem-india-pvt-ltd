@@ -14,10 +14,17 @@
 #       <!-- DUPLICATE-KEYWORD: <other slug> --> after <body>, and a loud
 #       warning is printed (and written to the job summary) so someone can
 #       give it a different topic;
+#     - same topic in other words (its title or keyword shares 60% or more of
+#       its meaningful words with an existing guide's title, H1 or keyword,
+#       after dropping stop words and place names) => the page stays live,
+#       gets <!-- DUPLICATE-TOPIC: <other slug> --> after <body> and a loud
+#       warning;
 #     - out of scope (a topic in ProcessClean.pm @OUT_OF_SCOPE) => loud
 #       warning only;
-#     - a WARN is logged when its topic matches none of the product families
-#       in Products.pm, so someone can check it before it gets a products box.
+#     - loud warnings (text never changed here) when the title is over 60
+#       characters, the meta description is outside 140-155 characters or
+#       the same as another guide's, or the topic matches none of the
+#       brykonchem.com product families in Products.pm.
 #  3. Re-published guides keep their dateModified: if the page lost it (or it
 #     went backwards), the registry's date is put back. Brand suffix, CTA,
 #     WhatsApp/call buttons and the Related block are restored by
@@ -38,6 +45,8 @@ use ProcessClean qw(
 use Products qw(topic_products);
 
 my $REGISTRY = "$PSEO_DIR/registry.json";
+our %STOP  = map { $_ => 1 } qw(a an the and or for in of to on at by with from into your our you how what which when why is are do does can vs versus guide guides best top processclean brykonchem);
+our %PLACE = map { $_ => 1 } qw(pune mumbai maharashtra panvel ranjangaon hadapsar talegaon pimpri chinchwad kharadi chakan hinjewadi bhosari midc india indian thane nashik nagpur);
 my @log;
 sub note { my $m = shift; push @log, $m; print "$m\n" }
 
@@ -81,17 +90,71 @@ for my $slug (grep { !exists $reg->{$_} } @real) {
     $kw, primary_keyword($i->{h1}), primary_keyword($i->{title});
   if ($dup && $dup ne $slug) {
     # Never forward: keep the page live, mark it and shout.
-    my $mark = "<!-- DUPLICATE-KEYWORD: $dup -->";
-    if (index($html{$slug}, $mark) < 0 && $html{$slug} =~ s{(<body\b[^>]*>)}{$1\n$mark}i) {
-      spew("$PSEO_DIR/$slug.html", $html{$slug});
-    }
+    mark($slug, "<!-- DUPLICATE-KEYWORD: $dup -->");
     loud("new guide $slug has the same primary keyword as $dup ('$kw'); it is live and marked DUPLICATE-KEYWORD, give it a different topic");
+  } elsif (my ($other, $pct, $what) = same_topic($slug, $i)) {
+    # Same topic in other words: keep the page live, mark it and shout.
+    mark($slug, "<!-- DUPLICATE-TOPIC: $other -->");
+    loud("new guide $slug shares $pct% of its $what words with $other; it is live and marked DUPLICATE-TOPIC, give it a different topic");
   }
+  # Checks on the page as the tool published it; the text is never changed here.
+  my $title = decode_entities($i->{title});
+  loud("new guide $slug: title is " . length($title) . " characters (max 60): $title") if length($title) > 60;
+  my $desc = decode_entities($i->{desc});
+  my $dl = length $desc;
+  loud("new guide $slug: meta description is $dl characters (should be 140-155)") if $dl < 140 || $dl > 155;
+  if ($desc ne '') {
+    my ($same) = grep { $_ ne $slug && lc(decode_entities(page_info($html{$_})->{desc})) eq lc $desc } @real;
+    loud("new guide $slug: meta description is the same as $same") if $same;
+  }
+  loud("new guide $slug: topic matches no product family on brykonchem.com (no products box; check the page)")
+    unless topic_products(join ' ', $slug, $i->{title}, $i->{h1});
   $reg->{$slug} = { keyword => $kw, dateModified => ymd($i->{dateModified} || $i->{datePublished}) };
   $kw_owner{$kw} //= $slug;
   note("ACCEPT new guide $slug (keyword '$kw')");
-  note("WARN $slug: topic matches no product family (no products box; check the page)")
-    unless topic_products(join ' ', $slug, $i->{title}, $i->{h1});
+}
+
+# Marker comment right after <body>, once.
+sub mark {
+  my ($slug, $mark) = @_;
+  if (index($html{$slug}, $mark) < 0 && $html{$slug} =~ s{(<body\b[^>]*>)}{$1\n$mark}i) {
+    spew("$PSEO_DIR/$slug.html", $html{$slug});
+  }
+}
+
+# Topic check for a new guide: its title or its keyword shares 60% or more of
+# its meaningful words with the title, H1 or keyword of an existing guide.
+# Meaningful words: lower case, no stop words or place names, plural "s"
+# dropped; supplier/manufacturer/dealer/distributor count as one word.
+sub topic_words {
+  my $t = lc decode_entities(strip_tags(shift // ''));
+  $t =~ s/\s*\|\s*\Q$BRAND\E.*$//i;
+  my %w;
+  for my $x (split /[^a-z0-9]+/, $t) {
+    next if $x eq '' || $STOP{$x} || $PLACE{$x};
+    $x =~ s/(?<=[a-z]{3})s$// unless $x =~ /ss$/;
+    $x = 'supplier' if $x =~ /^(?:supplier|manufacturer|dealer|distributor)$/;
+    $w{$x} = 1;
+  }
+  return \%w;
+}
+sub same_topic {
+  my ($slug, $i) = @_;
+  my %mine = (title => topic_words($i->{title}), keyword => topic_words($idx_kw{$slug} || $i->{h1}));
+  my ($best, $best_pct, $best_what) = ('', 0, '');
+  for my $other (grep { exists $reg->{$_} && $_ ne $slug } @real) {
+    my $o = page_info($html{$other});
+    my @theirs = map { topic_words($_) } $o->{title}, $o->{h1}, $reg->{$other}{keyword} // '';
+    for my $what (qw(title keyword)) {
+      my @w = keys %{ $mine{$what} };
+      next if @w < 2;
+      for my $t (@theirs) {
+        my $pct = int(100 * (grep { $t->{$_} } @w) / @w);
+        ($best, $best_pct, $best_what) = ($other, $pct, $what) if $pct > $best_pct;
+      }
+    }
+  }
+  return $best_pct >= 60 ? ($best, $best_pct, $best_what) : ();
 }
 
 # 3. Re-published guides
