@@ -6,6 +6,7 @@
 # Run from the repo root:  perl scripts/build-llms.pl
 use strict;
 use warnings;
+use utf8;
 use FindBin;
 use lib "$FindBin::Bin/lib";
 use ProcessClean qw(
