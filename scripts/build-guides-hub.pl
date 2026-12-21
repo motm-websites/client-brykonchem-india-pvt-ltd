@@ -1,7 +1,9 @@
 #!/usr/bin/env perl
 # Builds the guides hub at pseo-pages/index.html (served as /pseo-pages/) from
 # pseo-pages/index.json, and refreshes the "newest guides" list in
-# partials/footer.html (between <!-- guides:start --> and <!-- guides:end -->).
+# partials/footer.html (between <!-- guides:start --> and <!-- guides:end -->)
+# and the homepage "Latest guides" block in index.html (between
+# <!-- latest-guides:start --> and <!-- latest-guides:end -->).
 #
 # Only real guides are listed: the page file must exist and must not be a
 # forwarding page (pseo-pages/forwards.json or the <!-- pseo-forward --> marker)
@@ -46,6 +48,7 @@ for my $slug (@slugs) {
     desc    => decode_entities($i->{desc}),
     updated => ymd($i->{dateModified} || $i->{datePublished}),
     pub     => ymd($i->{datePublished}),
+    published => $i->{datePublished} // '',
   };
 }
 @g = sort { $b->{updated} cmp $a->{updated} || $b->{pub} cmp $a->{pub} || $a->{title} cmp $b->{title} } @g;
@@ -225,5 +228,54 @@ if (-f $FOOTER) {
     print spew($FOOTER, $f) ? "Updated $FOOTER newest guides\n" : "$FOOTER unchanged\n";
   } else {
     warn "WARN: $FOOTER has no guides:start/guides:end markers\n";
+  }
+}
+
+# ---- homepage: "Latest guides" block in index.html (between
+# <!-- latest-guides:start --> and <!-- latest-guides:end -->), right after the
+# "Process cleaning guides" section. The 6 newest guides by datePublished (a tie
+# goes to the newer dateModified, then the title), each with its title, the
+# meta description cut to 20 words and its Updated date. Plain HTML, no JS.
+my $HOME = 'index.html';
+my $LATEST_COUNT = 6;
+if (-f $HOME) {
+  my @latest = (sort { ($b->{published} // '') cmp ($a->{published} // '') || $b->{updated} cmp $a->{updated} || $a->{title} cmp $b->{title} } @g);
+  @latest = @latest[0 .. ($LATEST_COUNT < @latest ? $LATEST_COUNT : scalar @latest) - 1];
+  my $cut = sub {
+    my @w = split ' ', shift // '';
+    return join(' ', @w) if @w <= 20;
+    my $s = join ' ', @w[0 .. 19];
+    $s =~ s/[,;:.\x{2013}\x{2014}-]+$//;
+    return "$s\x{2026}";
+  };
+  my $cards = join '', map {
+    '            <li class="home-guide"><a href="' . $_->{href} . '">'
+      . '<span class="home-guide__title">' . html_escape($_->{title}) . '</span>'
+      . '<span class="home-guide__desc">' . html_escape($cut->($_->{desc})) . '</span>'
+      . '<span class="home-guide__date">Updated: <time datetime="' . $_->{updated} . '">' . human_date($_->{updated}) . '</time></span>'
+      . "</a></li>\n"
+  } @latest;
+  my $block = <<"BLOCK";
+<!-- latest-guides:start -->
+    <section class="section section-anchor" id="latest-guides" aria-labelledby="latest-guides-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">New</span>
+          <div class="accent-bar"></div>
+          <h2 id="latest-guides-heading">Latest guides</h2>
+          <ul class="home-guides-grid">
+$cards          </ul>
+          <p class="home-guides-all"><a href="/pseo-pages/">See all guides &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+    <!-- latest-guides:end -->
+BLOCK
+  chomp $block;
+  my $h = slurp($HOME);
+  if ($h =~ s{<!-- latest-guides:start -->.*?<!-- latest-guides:end -->}{$block}s) {
+    print spew($HOME, $h) ? "Updated $HOME latest guides\n" : "$HOME latest guides unchanged\n";
+  } else {
+    warn "WARN: $HOME has no latest-guides:start/latest-guides:end markers\n";
   }
 }
