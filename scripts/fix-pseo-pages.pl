@@ -16,8 +16,7 @@
 #   crumbs   visible "Home > Guides > page" breadcrumb + BreadcrumbList JSON-LD
 #   updated  visible "Updated: <date>" under the H1 (dateModified, else
 #            datePublished); dateModified added when missing (= datePublished)
-#   links    links to forwarding pages point to the page that replaced them;
-#            links to missing pages are unlinked; one link per anchor text
+#   links    links to missing pages are unlinked; one link per anchor text
 #   corp     first mention of up to 3 topics links to the matching
 #            brykonchem.com product page (only when the page has none yet)
 #   cta      one CTA block with "Request a Process Assessment", WhatsApp and
@@ -40,7 +39,7 @@ use Digest::MD5 qw(md5_hex);
 use Encode qw(encode);
 use ProcessClean qw(
   $SITE $BRAND $BRAND_LONG $LEGAL $ORG_ID $TEL $TEL_DISP $WA_NUM $PSEO_DIR $HUB_PATH $HUB_URL
-  slurp spew json_decode load_forwards load_index page_info brand_title strip_tags
+  slurp spew json_decode load_index page_info brand_title strip_tags
   decode_entities encode_attr html_escape url_encode trim human_date ymd is_forward
 );
 use Products qw(%GROUP %PRODUCT @BRANDS products_for);
@@ -113,12 +112,11 @@ opendir my $dh, $PSEO_DIR or die "Cannot open $PSEO_DIR: $!";
 my @files = map { "$PSEO_DIR/$_" } sort grep { /\.html?$/i && $_ ne 'index.html' } readdir $dh;
 closedir $dh;
 my %src  = map { $_ => slurp($_) } @files;
-my $fw   = load_forwards();
 my %exists = map { m{([^/]+)\.html$}; ($1 => 1) } @files;
 my %info;     # slug => page_info of real pages
 for my $f (@files) {
   my ($s) = $f =~ m{([^/]+)\.html?$};
-  next if exists $fw->{$s} || is_forward($src{$f});
+  next if is_forward($src{$f});
   $info{$s} = page_info($src{$f});
 }
 
@@ -260,13 +258,7 @@ sub links {
   edit_main($h, sub {
     s{<a\b([^>]*?)\bhref="(?:https?://(?:www\.)?brykonchem\.in)?/$PSEO_DIR/([^"#?]+?)\.html([^"]*)"([^>]*)>(.*?)</a>}{
       my ($pre, $target, $rest, $post, $inner) = ($1, $2, $3, $4, $5);
-      if (exists $fw->{$target}) {
-        my $keep = $fw->{$target};
-        if ($keep eq $slug) { $inner }
-        elsif ($keep eq '') { qq{<a${pre}href="$HUB_PATH"$post>$inner</a>} }
-        else { qq{<a${pre}href="/$PSEO_DIR/$keep.html"$post>$inner</a>} }
-      }
-      elsif (!$exists{$target}) { warn "Unlinked missing page $target in $slug\n"; $inner }
+      if (!$exists{$target}) { warn "Unlinked missing page $target in $slug\n"; $inner }
       else { qq{<a${pre}href="/$PSEO_DIR/$target.html$rest"$post>$inner</a>} }
     }gse;
     $_ = dedupe_links($_);

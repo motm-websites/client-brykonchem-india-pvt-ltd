@@ -6,7 +6,7 @@
 # <!-- latest-guides:start --> and <!-- latest-guides:end -->).
 #
 # Only real guides are listed: the page file must exist and must not be a
-# forwarding page (pseo-pages/forwards.json or the <!-- pseo-forward --> marker)
+# forwarding page (the <!-- pseo-forward --> marker)
 # or noindex. Duplicate index.json entries are listed once. Cards are ordered
 # newest first by dateModified, else datePublished.
 #
@@ -19,7 +19,7 @@ use lib "$FindBin::Bin/lib";
 use JSON::PP ();
 use ProcessClean qw(
   $SITE $BRAND $BRAND_LONG $LEGAL $ORG_ID $TEL $TEL_DISP $WA_NUM $PSEO_DIR
-  $HUB_URL $HUB_PATH slurp spew load_index load_forwards page_info
+  $HUB_URL $HUB_PATH slurp spew load_index page_info
   html_escape decode_entities encode_attr url_encode human_date ymd
   ga_snippet pixel_snippet
 );
@@ -28,12 +28,10 @@ my $FOOTER = 'partials/footer.html';
 my $FOOTER_COUNT = 6;
 
 # ---- collect guides
-my $fw = load_forwards();
 my (%seen, @g);
 my @slugs = map { $_->{slug} // '' } @{ load_index() };
 for my $slug (@slugs) {
   next if $slug eq '' || $slug eq 'index' || $seen{$slug}++;
-  next if exists $fw->{$slug};
   my $file = "$PSEO_DIR/$slug.html";
   next unless -f $file;
   my $i = page_info(slurp($file));

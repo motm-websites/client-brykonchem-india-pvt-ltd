@@ -4,8 +4,8 @@
 # PSEO tool publishes later), so neither needs a manual edit. PSEO URLs are
 # never listed in sitemap.xml. Each page's own <link rel="canonical"> is used as
 # its URL. Pages are skipped when they are broken (no <html>/<head>/<title>),
-# marked noindex, meta-refresh redirects, forwarding pages (listed in
-# pseo-pages/forwards.json or carrying the <!-- pseo-forward --> marker), or
+# marked noindex, meta-refresh redirects, forwarding pages (carrying the
+# <!-- pseo-forward --> marker), or
 # canonicalise to a different URL (duplicates). URLs are de-duplicated.
 # lastmod is the page's JSON-LD dateModified, else its datePublished
 # (YYYY-MM-DD). Git dates are never used, so bulk commits (analytics, template
@@ -34,14 +34,6 @@ if ($IN_REPO) {
     or die "build-guides-hub.pl failed\n";
 }
 
-# Forwarding pages (slug => KEEP slug) are never listed.
-my %FORWARD;
-if (open my $fj, '<:raw', "$PSEO_DIR/forwards.json") {
-  my $j = do { local $/; <$fj> };
-  close $fj;
-  $FORWARD{$1} = 1 while $j =~ /"([a-z0-9-]+)"\s*:/g;
-}
-
 # Homepage first, then PSEO pages in a stable order.
 my @files = ('index.html');
 if (-d $PSEO_DIR) {
@@ -60,10 +52,6 @@ for my $file (@files) {
   my $html = do { local $/; <$in> };
   close $in;
 
-  if ($file =~ m{(?:^|/)\Q$PSEO_DIR\E/([^/]+)\.html?$}i && $FORWARD{$1}) {
-    warn "SKIP (forward): $file\n";
-    next;
-  }
   if ($html =~ /<!-- pseo-forward -->/) {
     warn "SKIP (forward marker): $file\n";
     next;

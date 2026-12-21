@@ -104,8 +104,7 @@ sub real_slugs {
   opendir my $dh, $PSEO_DIR or die "Cannot open $PSEO_DIR: $!";
   my @s = sort map { /^(.+)\.html$/ ? $1 : () } grep { $_ ne 'index.html' } readdir $dh;
   closedir $dh;
-  my $fw = load_forwards();
-  return grep { !exists $fw->{$_} && !is_forward(slurp("$PSEO_DIR/$_.html")) } @s;
+  return grep { !is_forward(slurp("$PSEO_DIR/$_.html")) } @s;
 }
 
 sub is_forward { return $_[0] =~ /<!-- pseo-forward -->/ ? 1 : 0 }
